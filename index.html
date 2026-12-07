@@ -216,35 +216,33 @@ body.theme-xmas.dark {
   --c2: #6ab88a;
 }
 
-/* ========== 電子紙模式（Bigme 彩色強化 v2） ========== */
+/* ========== 電子紙模式（純黑白最清晰） ========== */
 body.eink {
   --bg: #ffffff;
   --card: #ffffff;
   --ink: #000000;
-  --sub: #222222;
-  --gold: #ff0000;          /* 純紅，電子紙最容易顯示鮮豔 */
-  --gold-soft: #ffcccc;
+  --sub: #111111;
+  --gold: #000000;
+  --gold-soft: #eeeeee;
   --box: #ffffff;
   --bar: #000000;
   --bartxt: #ffffff;
-  --pbg: #eeeeee;
+  --pbg: #f8f8f8;
   --border: #000000;
   --shadow: none;
-  --c1: #ff0000;
-  --c2: #008800;
+  --c1: #000000;
+  --c2: #000000;
   background: #ffffff !important;
   color: #000000 !important;
 }
 body.eink .card {
   box-shadow: none !important;
-  border: 6px solid #000000 !important;
-  border-top: 16px solid #ff0000 !important;
-  border-bottom: 16px solid #ff0000 !important;
+  border: 8px solid #000000 !important;
+  border-top: 18px solid #000000 !important;
+  border-bottom: 18px solid #000000 !important;
   background: #ffffff !important;
 }
-body.eink .frame {
-  border: 3px solid #000000 !important;
-}
+body.eink .frame { border: 4px solid #000000 !important; }
 body.eink .slot,
 body.eink .two .box,
 body.eink .pill {
@@ -256,17 +254,16 @@ body.eink .big-time {
   font-weight: 900 !important;
 }
 body.eink .badge {
-  background: #ff0000 !important;
+  background: #000000 !important;
   color: #ffffff !important;
-  border: none !important;
 }
 body.eink .walk {
   background: #000000 !important;
   color: #ffffff !important;
 }
-body.eink .logo b i { color: #ff0000 !important; }
+body.eink .logo b i,
 body.eink .eyebrow i,
-body.eink .logo .divider { background: #ff0000 !important; opacity: 1 !important; }
+body.eink .logo .divider { background: #000000 !important; color: #000000 !important; opacity: 1 !important; }
 body.eink .fx { display: none !important; }
 body.eink .slot::after,
 body.eink .walk::after,
@@ -957,7 +954,7 @@ table.tp td,table.tp th{border:1px solid var(--border);padding:5px 6px;text-alig
     </label>
     <div class="season-info" id="seasonInfo">目前：自動偵測中…</div>
     <label class="sw"><input type="checkbox" id="fxOn"> 動態效果（飄落粒子、光澤、入場動畫）</label>
-    <label class="sw"><input type="checkbox" id="eink"> 電子紙模式（Bigme 彩色優化，關閉動畫、高對比）</label>
+    <label class="sw"><input type="checkbox" id="eink"> 電子紙模式（純黑白最清晰，推薦 Bigme）</label>
     <label class="sw"><input type="checkbox" id="autoP"> 打開頁面時直接進入展示</label>
   </section>
 
