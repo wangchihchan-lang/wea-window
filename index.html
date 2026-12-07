@@ -796,10 +796,19 @@ details.adv h4:first-child { margin-top: 0; }
   transition: transform 0.15s;
 }
 .go small { display: block; margin-top: 8px; font-size: 12px; color: var(--sub); }
-@media (max-width: 520px) {
-  .modes { grid-template-columns: 1fr; }
-  .mode { flex-direction: row; align-items: center; gap: 12px; }
-  .mode small { margin-left: auto; text-align: right; }
+/* 7吋電子紙優化 */
+@media (max-width: 800px) {
+  .card { padding: 1.6rem 1.8rem; border-top-width: 0.8rem; border-bottom-width: 0.8rem; }
+  .frame { padding: 3.2rem 1.6rem 2.4rem; }
+  .logo { font-size: 5.2rem; margin-bottom: 2.4rem; }
+  .eyebrow { margin-bottom: 2rem; }
+  .pill { padding: 1.1rem 2rem; margin-bottom: 2.4rem; }
+  .big-time { font-size: 7.2rem !important; }
+  .slot { padding: 2.8rem 1.2rem 2.4rem; }
+  .two { gap: 1.6rem; }
+  .two .box { padding: 2.4rem 1.8rem; }
+  .two strong { font-size: 3.2rem; }
+  #oName { font-size: 2.8rem; }
 }
 
 /* ===== v8：兩列時段、新後台 ===== */
@@ -1437,8 +1446,9 @@ function fit(){
     fr.style.flex='';fr.style.height='';
   }else{
     var w=Math.min($('stage').clientWidth,600);
+    // 7吋螢幕特別縮小
+    if(innerWidth<=800) w=Math.min(w, innerWidth*0.92);
     r.style.fontSize=w/100+'px';c.style.width=w+'px';
-    // 平板橫向：讓整張預覽塞進一個畫面高
     if(innerWidth>=900){var maxH=innerHeight-32,h=c.offsetHeight;if(h>maxH){w=w*maxH/h;r.style.fontSize=w/100+'px';c.style.width=w+'px'}}
   }
   pSize();
