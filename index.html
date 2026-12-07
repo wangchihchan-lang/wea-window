@@ -216,33 +216,60 @@ body.theme-xmas.dark {
   --c2: #6ab88a;
 }
 
-/* ========== 電子紙模式（Bigme 彩色） ========== */
+/* ========== 電子紙模式（Bigme 彩色強化） ========== */
 body.eink {
-  --bg: #f7f4ef;
+  --bg: #ffffff;
   --card: #ffffff;
-  --ink: #1a120c;
-  --sub: #5a4a3a;
-  --gold: #b8860b;
-  --gold-soft: rgba(184, 134, 11, 0.15);
-  --box: #faf8f5;
-  --bar: #1a120c;
-  --bartxt: #f7f4ef;
-  --pbg: #f0ebe4;
-  --border: #c8b8a0;
+  --ink: #000000;
+  --sub: #333333;
+  --gold: #c41e3a;          /* 強紅色，彩色電子紙較好表現 */
+  --gold-soft: #ffe6ea;
+  --box: #f5f5f5;
+  --bar: #000000;
+  --bartxt: #ffffff;
+  --pbg: #f0f0f0;
+  --border: #000000;
   --shadow: none;
-  --c1: #8b6914;
-  --c2: #2c5f4a;
+  --c1: #c41e3a;
+  --c2: #1a5f3a;
+  background: #ffffff !important;
+  color: #000000 !important;
 }
 body.eink .card {
-  box-shadow: none;
-  border-top-width: 0.8rem;
-  border-bottom-width: 0.8rem;
+  box-shadow: none !important;
+  border: 4px solid #000000 !important;
+  border-top: 12px solid #c41e3a !important;
+  border-bottom: 12px solid #c41e3a !important;
+  background: #ffffff !important;
+}
+body.eink .frame {
+  border: 2px solid #000000 !important;
+}
+body.eink .slot,
+body.eink .two .box,
+body.eink .pill {
+  border: 2px solid #000000 !important;
+  background: #ffffff !important;
+}
+body.eink .big-time {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+body.eink .badge {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+body.eink .walk {
+  background: #000000 !important;
+  color: #ffffff !important;
 }
 body.eink .fx { display: none !important; }
 body.eink .slot::after,
 body.eink .walk::after,
 body.eink .gobtn::after { display: none !important; }
-body.eink * { animation: none !important; transition: none !important; }
+body.eink * { animation: none !important; transition: none !important; text-shadow: none !important; filter: none !important; }
+body.eink .logo b i { color: #c41e3a !important; }
 
 * { box-sizing: border-box; }
 html, body {
