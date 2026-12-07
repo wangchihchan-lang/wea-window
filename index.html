@@ -776,29 +776,28 @@ table.tp{width:100%;border-collapse:collapse;font-size:12px}
 table.tp td,table.tp th{border:1px solid var(--border);padding:5px 6px;text-align:left;vertical-align:top}
 .sh{margin:14px 0 6px;font-size:13px;font-weight:500;color:var(--sub)}
 
-/* 手機窄螢幕修正（僅影響 ≤600px） */
-@media (max-width: 600px) {
+/* 手機窄螢幕強制修正 */
+@media (max-width: 700px) {
+  html { font-size: 3.6px !important; }
   .logo {
-    flex-direction: column;
-    gap: 1.2rem;
-    font-size: 5.6rem;
-  }
-  .logo .divider { width: 4rem; height: 1px; }
-  .pill {
-    flex-direction: column;
+    flex-direction: column !important;
+    align-items: center;
     gap: 0.8rem;
-    padding: 1.6rem 2rem;
-    border-radius: 2rem;
-    max-width: 90%;
+    font-size: 5.2rem !important;
+  }
+  .logo .divider { width: 3rem; height: 1px; }
+  .pill {
+    flex-direction: column !important;
+    border-radius: 1.6rem !important;
+    padding: 1.2rem 1.6rem !important;
+    max-width: 92%;
   }
   .pill .sep { display: none; }
-  #oEn { font-size: 2rem; }
-  #oTag { font-size: 2.2rem; }
-  .eyebrow span { font-size: 1.8rem; letter-spacing: 0.18em; }
-  .big-time { font-size: 6.4rem !important; }
-  .two { grid-template-columns: 1fr; gap: 1.6rem; }
-  .frame { padding: 4rem 1.6rem 3rem; }
-  .card { padding: 1.6rem 1rem; }
+  #oEn, #oTag { font-size: 1.8rem !important; }
+  .eyebrow span { font-size: 1.6rem !important; letter-spacing: 0.12em; }
+  .big-time { font-size: 5.2rem !important; }
+  .frame { padding: 2.4rem 1rem 2rem !important; }
+  .card { padding: 1rem 0.6rem !important; width: 100% !important; }
 }
 
 </style>
@@ -1386,6 +1385,7 @@ function fit(){
     fr.style.flex='';fr.style.height='';
   }else{
     var w=Math.min($('stage').clientWidth,600);
+    if(innerWidth<=700) w=Math.min(w, 360);
     r.style.fontSize=w/100+'px';c.style.width=w+'px';
     // 平板橫向：讓整張預覽塞進一個畫面高
     if(innerWidth>=900){var maxH=innerHeight-32,h=c.offsetHeight;if(h>maxH){w=w*maxH/h;r.style.fontSize=w/100+'px';c.style.width=w+'px'}}
