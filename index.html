@@ -216,47 +216,47 @@ body.theme-xmas.dark {
   --c2: #6ab88a;
 }
 
-/* ========== 電子紙模式（Bigme 彩色強化） ========== */
+/* ========== 電子紙模式（Bigme 彩色強化 v2） ========== */
 body.eink {
   --bg: #ffffff;
   --card: #ffffff;
   --ink: #000000;
-  --sub: #333333;
-  --gold: #c41e3a;          /* 強紅色，彩色電子紙較好表現 */
-  --gold-soft: #ffe6ea;
-  --box: #f5f5f5;
+  --sub: #222222;
+  --gold: #ff0000;          /* 純紅，電子紙最容易顯示鮮豔 */
+  --gold-soft: #ffcccc;
+  --box: #ffffff;
   --bar: #000000;
   --bartxt: #ffffff;
-  --pbg: #f0f0f0;
+  --pbg: #eeeeee;
   --border: #000000;
   --shadow: none;
-  --c1: #c41e3a;
-  --c2: #1a5f3a;
+  --c1: #ff0000;
+  --c2: #008800;
   background: #ffffff !important;
   color: #000000 !important;
 }
 body.eink .card {
   box-shadow: none !important;
-  border: 4px solid #000000 !important;
-  border-top: 12px solid #c41e3a !important;
-  border-bottom: 12px solid #c41e3a !important;
+  border: 6px solid #000000 !important;
+  border-top: 16px solid #ff0000 !important;
+  border-bottom: 16px solid #ff0000 !important;
   background: #ffffff !important;
 }
 body.eink .frame {
-  border: 2px solid #000000 !important;
+  border: 3px solid #000000 !important;
 }
 body.eink .slot,
 body.eink .two .box,
 body.eink .pill {
-  border: 2px solid #000000 !important;
+  border: 3px solid #000000 !important;
   background: #ffffff !important;
 }
 body.eink .big-time {
   color: #000000 !important;
-  font-weight: 800 !important;
+  font-weight: 900 !important;
 }
 body.eink .badge {
-  background: #000000 !important;
+  background: #ff0000 !important;
   color: #ffffff !important;
   border: none !important;
 }
@@ -264,12 +264,14 @@ body.eink .walk {
   background: #000000 !important;
   color: #ffffff !important;
 }
+body.eink .logo b i { color: #ff0000 !important; }
+body.eink .eyebrow i,
+body.eink .logo .divider { background: #ff0000 !important; opacity: 1 !important; }
 body.eink .fx { display: none !important; }
 body.eink .slot::after,
 body.eink .walk::after,
 body.eink .gobtn::after { display: none !important; }
 body.eink * { animation: none !important; transition: none !important; text-shadow: none !important; filter: none !important; }
-body.eink .logo b i { color: #c41e3a !important; }
 
 * { box-sizing: border-box; }
 html, body {
