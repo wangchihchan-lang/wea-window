@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WEa 髮粧 櫃窗展示</title>
+<title>WEa 髮粧 櫥窗展示</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2b231b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="WEa 櫃窗">
+<meta name="apple-mobile-web-app-title" content="WEa 櫥窗">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
@@ -610,16 +610,19 @@ body.present .slot .badge { align-self: center; }
   animation: ripple 0.9s ease-out forwards;
 }
 
-/* 右上角隱藏出口：長按退出全螢幕 */
+/* 右上角隱藏出口：長按 1.5 秒 */
 .hot {
   position: fixed;
   top: 0;
   right: 0;
-  z-index: 60;
   width: 120px;
   height: 120px;
+  z-index: 60;
   display: none;
   place-items: center;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 body.present .hot { display: grid; }
 .hot svg { width: 64px; height: 64px; opacity: 0; transition: opacity 0.2s; transform: rotate(-90deg); }
@@ -699,63 +702,141 @@ button, select, input { font: inherit; font-size: 15px; }
   transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
 }
 .mode:active, .c:active, .sb:active, .gobtn:active { transform: scale(0.97); }
-.mode.on { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
-.mode i { font-size: 20px; }
-.mode b { font: 600 15px var(--body); }
-.mode small { color: var(--sub); font-size: 12px; }
-.bigb, .gobtn {
+.mode i { font-style: normal; font-size: 22px; line-height: 1; }
+.mode b { font-size: 15px; }
+.mode small { font-size: 12px; color: var(--sub); line-height: 1.4; }
+.mode.on { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 3px var(--gold-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.c {
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 165, 107, 0.48);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.c.on { background: var(--gold); color: #16130e; border-color: var(--gold); font-weight: 600; }
+.c:disabled { opacity: 0.35; cursor: default; }
+.quick { margin-bottom: 10px; }
+.quick .c { min-height: 38px; padding: 6px 14px; font-size: 14px; }
+.sg { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+.sb {
+  min-height: 54px;
+  padding: 8px 0;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 165, 107, 0.48);
+  background: var(--box);
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1.2;
+  font: 600 16px var(--sans);
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.sb small { display: block; font: 500 11px var(--body); margin-top: 3px; opacity: 0.8; }
+.sb.on { background: var(--gold); color: #16130e; border-color: var(--gold); }
+.hint { margin: 8px 0 0; font-size: 12px; color: var(--sub); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--box); border: 1px solid var(--border); }
+.seg button { min-height: 40px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); cursor: pointer; }
+.seg button.on { background: var(--gold); color: #16130e; font-weight: 600; }
+.sw { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 14px; cursor: pointer; }
+.sw input { width: 20px; height: 20px; accent-color: var(--gold); flex: none; }
+label.f { display: block; margin-top: 12px; font-size: 13px; color: var(--sub); }
+select, input[type=time], .tx {
   width: 100%;
-  padding: 14px;
-  border-radius: 14px;
-  border: none;
+  min-height: 42px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 165, 107, 0.42);
+  background: var(--card);
+  color: var(--ink);
+  margin-top: 6px;
+}
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.season-info { font-size: 12px; color: var(--sub); margin-top: 6px; }
+details.adv { border-top: 1px solid var(--border); }
+details.adv summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+details.adv summary::-webkit-details-marker { display: none; }
+details.adv summary::after { content: "＋"; color: var(--gold); }
+details.adv[open] summary::after { content: "－"; }
+details.adv > div { padding: 0 0 16px; }
+details.adv h4 { margin: 14px 0 6px; font-size: 13px; font-weight: 500; color: var(--sub); }
+details.adv h4:first-child { margin-top: 0; }
+.go {
+  position: sticky;
+  bottom: 0;
+  margin: 6px -18px 0;
+  padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-radius: 0 0 24px 24px;
+  background: linear-gradient(to bottom, transparent, var(--pbg) 28%);
+  text-align: center;
+}
+.gobtn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 18px;
+  border: 0;
+  border-radius: 16px;
   background: var(--bar);
   color: var(--bartxt);
-  font: 600 15px var(--body);
+  font: 700 18px var(--body);
+  letter-spacing: 0.12em;
   cursor: pointer;
-  margin-bottom: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s;
 }
-.gobtn { margin: 8px 0 0; }
-.hint { font-size: 13px; color: var(--sub); margin: 8px 0; line-height: 1.5; }
-.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--sub); margin-bottom: 10px; }
-.f input, .f select, .tx { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--box); color: var(--ink); width: 100%; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-.c {
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--box);
-  color: var(--ink);
-  cursor: pointer;
+.go small { display: block; margin-top: 8px; font-size: 12px; color: var(--sub); }
+/* 7吋電子紙比例優化 */
+@media (max-width: 800px) {
+  .studio { padding: 8px; }
+  .card { 
+    padding: 1.4rem 1.6rem; 
+    border-top-width: 0.7rem; 
+    border-bottom-width: 0.7rem;
+    border-radius: 2.4rem;
+  }
+  .frame { padding: 2.8rem 1.4rem 2rem; border-radius: 1.8rem; }
+  .logo { font-size: 4.8rem; margin-bottom: 2rem; }
+  .big-time { font-size: 6.4rem !important; }
+  .slot { padding: 2.2rem 1rem; margin-bottom: 2rem; }
+  .two { gap: 1.4rem; }
+  .two .box { padding: 2rem 1.4rem; }
 }
-.c.on { background: var(--gold); color: #16130e; border-color: var(--gold); }
-.sb {
-  padding: 10px 8px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--box);
-  color: var(--ink);
-  cursor: pointer;
-  text-align: center;
-  font-size: 14px;
-}
-.sb.on { background: var(--gold); color: #16130e; }
-.sb.off { opacity: 0.4; }
-.sb.blk { border-style: dashed; }
-.sb small { display: block; font-size: 11px; opacity: 0.7; }
-.adv { margin: 12px 0; }
-.adv summary { cursor: pointer; font: 600 14px var(--body); padding: 8px 0; }
-.sw { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
 
-/* QR */
-.wq { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 16px; }
-.qrw { width: 140px; height: 140px; background: #fff; border-radius: 12px; padding: 8px; }
-.qcap { font: 500 13px var(--body); opacity: 0.8; }
-
-/* 其他 */
-.sv { margin: 12px 0; }
-.svl { font: 500 14px var(--sans); letter-spacing: 0.1em; color: var(--sub); }
-.evt { font: 400 15px var(--body); color: var(--sub); margin-bottom: 8px; }
+/* ===== v8：兩列時段、新後台 ===== */
+.rw{text-align:center;margin:0 0 3.4rem;padding-bottom:3.2rem;border-bottom:1px solid var(--border)}
+.rw:last-child{margin:0;padding:0;border:0}
+.rh{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1rem 1.6rem;margin-bottom:1.6rem}
+.rh b{font:600 4.2rem var(--serif)}
+.rh em{font:600 2.3rem var(--body);font-style:normal;padding:.5rem 2rem;border-radius:999px;border:1px solid var(--gold);color:var(--gold);letter-spacing:.08em}
+.rt{font:600 5rem var(--en);font-variant-numeric:lining-nums;line-height:1.4}
+.rs{margin-top:1.2rem;font:400 2.5rem var(--body);color:var(--sub);letter-spacing:.04em}
+.evt{margin:0 0 3.2rem;font:400 2.8rem var(--body);line-height:1.6;text-align:center}
+.sv+.sv{margin-top:3.6rem;padding-top:3.2rem;border-top:1px solid var(--border)}
+.svl{font:600 2.6rem var(--body);letter-spacing:.2em;color:var(--sub);margin-bottom:1.6rem}
+.qrw{margin:0;width:32rem;height:32rem}
+.walk.show.hasq{display:flex;align-items:center;justify-content:space-between;gap:3rem;text-align:left}
+.walk.hasq h4{justify-content:flex-start}
+.wq{flex:none;background:#fff;padding:1.3rem;border-radius:1.8rem}
+.qcap{margin-top:1rem;text-align:center;color:#2b231b;font:500 2.6rem var(--body);letter-spacing:.12em;white-space:nowrap}
+.qrw svg{width:100%;height:100%;display:block;border-radius:1rem}
+.sb.off{opacity:.55;text-decoration:line-through}
+.sb.blk{opacity:.35;border-style:dashed}
+.bigb{width:100%;min-height:52px;margin-bottom:6px;border-radius:14px;border:0;background:var(--bar);color:var(--bartxt);font:700 16px var(--body);letter-spacing:.1em;cursor:pointer}
+.bigb:active{transform:scale(.98)}
+table.tp{width:100%;border-collapse:collapse;font-size:12px}
+table.tp td,table.tp th{border:1px solid var(--border);padding:5px 6px;text-align:left;vertical-align:top}
+.sh{margin:14px 0 6px;font-size:13px;font-weight:500;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -764,7 +845,7 @@ button, select, input { font: inherit; font-size: 15px; }
   <div class="card" id="card">
    <canvas class="fx" id="fx"></canvas>
    <div class="frame" id="frame">
-    <div class="eyebrow rv" style="--i:0"><i></i><span>HAIR SALON & GROOMING</span><i></i></div>
+    <div class="eyebrow rv" style="--i:0"><i></i><span>HAIR SALON &amp; GROOMING</span><i></i></div>
 
     <div class="logo rv" style="--i:1">
       <b>WE<i>a</i></b>
@@ -781,22 +862,21 @@ button, select, input { font: inherit; font-size: 15px; }
 
     <div class="exclusive rv" id="oExclusive" style="--i:3">— EXCLUSIVE TIME SLOT —</div>
 
-    <h2 class="ttl rv show" id="oTtl" style="--i:3">今日已額滿</h2>
+    <h2 class="ttl rv" id="oTtl" style="--i:3"></h2>
 
-    <div class="slot rv full" id="oSlot" style="--i:4">
+    <div class="slot rv" id="oSlot" style="--i:4">
       <div><div class="badge" id="oBadge"><i></i><span id="oBadgeT"></span></div></div>
       <div id="oBox">
-        <div class="big-time" id="oTime">當日候位</div>
+        <div class="big-time" id="oTime">15:00 – 16:00</div>
       </div>
-      <div class="time-note" id="oNote">依現場狀況
-彈性安排</div>
+      <div class="time-note" id="oNote">✦ 專屬時段 · 僅此 1 席名額 ✦</div>
     </div>
 
     <div class="two rv" id="oTwo" style="--i:5">
       <div class="box">
         <small>SERVICE</small>
-        <div class="hd"><strong id="oSvc">預約制服務</strong></div>
-        <div class="sub" id="oSd">佾落輪廓 / 專業剪裁</div>
+        <div class="hd"><strong id="oSvc">男士剪髮</strong></div>
+        <div class="sub" id="oSd">俐落輪廓 / 專業剪裁</div>
       </div>
       <div class="box" id="oSty">
         <small>STYLIST</small>
@@ -805,22 +885,22 @@ button, select, input { font: inherit; font-size: 15px; }
       </div>
     </div>
 
-    <div class="walk rv show" id="oWalkWrap" style="--i:6">
+    <div class="walk rv" id="oWalkWrap" style="--i:6">
       <div class="wt">
         <h4>
-          <small id="oWe" style="display:none">WELCOME WALK-IN</small>
-          <span id="oWz">實際服務時間以現場安排為準</span>
+          <small id="oWe">WELCOME WALK-IN</small>
+          <span id="oWz">歡迎光臨</span>
         </h4>
-        <p id="oWalk">當日服務請先來電・掃描右側 QR 加入手機通訊錄，查看服務與價目</p>
+        <p id="oWalk"></p>
       </div>
-      <div class="wq" id="wq"><div class="qrw" id="qrSvg"></div><div class="qcap">掃描加入手機通訊錄</div></div>
+      <div class="wq hide" id="wq"><div class="qrw" id="qrSvg"></div><div class="qcap">掃描加入手機通訊錄</div></div>
     </div>
    </div>
   </div>
  </section>
 
  <aside class="panel" id="panel">
-  <div class="ph"><b>櫃窗設定</b><span class="sync">設定會記在這台裝置上</span></div>
+  <div class="ph"><b>櫥窗設定</b><span class="sync">設定會記在這台裝置上</span></div>
   <div class="status" id="status"></div>
 
   <section class="step">
@@ -834,58 +914,77 @@ button, select, input { font: inherit; font-size: 15px; }
   <section class="step" id="stepN">
     <h3><em>2</em>今天的時段</h3>
     <button class="bigb" id="bTpl">套用今日範本</button>
-    <div class="hint" id="tplInfo"></div>
-    <div class="g2">
-      <label class="sw"><input type="checkbox" id="on1" checked> 單剪</label>
-      <label class="sw"><input type="checkbox" id="on2" checked> 洗剪</label>
-    </div>
-    <label class="sw"><input type="checkbox" id="early"> 提早開放晚間時段</label>
-    <div class="hint" id="eHint"></div>
-    <div id="sgW" class="chips" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px"></div>
-    <div id="sgS" class="chips" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:8px"></div>
+    <div class="hint" id="tplInfo" style="margin:0 0 6px"></div>
+    <label class="sw"><input type="checkbox" id="on1"> 單剪總開關</label>
+    <label class="sw"><input type="checkbox" id="on2"> 洗剪總開關</label>
+    <label class="sw"><input type="checkbox" id="early"> 提早開放 18:00（前一晚確認 18:00–18:30 沒有電話預約才開）</label>
+    <div class="hint" id="eHint" style="color:var(--warn)"></div>
+    <div class="sh">洗剪時段（點一下關閉，再點重開）</div><div class="sg" id="sgW"></div>
+    <div class="sh">單剪時段</div><div class="sg" id="sgS"></div>
+    <p class="hint">已過去的時段自動隱藏；手動關閉的時段不會被範本重開</p>
+    <div class="sh">設計師（依服務各選一位）</div>
+    <div class="hint" style="margin:0 0 6px">單剪</div><div class="chips" id="cD1"></div>
+    <div class="hint" style="margin:10px 0 6px">洗剪</div><div class="chips" id="cD2"></div>
   </section>
 
   <section class="step" id="step2">
-    <h3><em>2</em>過年檔期設定</h3>
-    <div id="cSub" class="chips"></div>
+    <h3><em>2</em><span id="sgT">開放時段</span></h3>
+    <div class="chips quick">
+      <button class="c" id="sAll">全部開放</button>
+      <button class="c" id="sPm">13:00 之後</button>
+      <button class="c" id="sPrev">↺ 沿用上次</button>
+      <button class="c" id="sNone">清空</button>
+    </div>
+    <div class="sg" id="sg"></div>
+    <p class="hint">點一下開放、再點一下取消；已經過去的時段會自動隱藏</p>
   </section>
 
   <section class="step" id="step3">
-    <h3><em>3</em>過年時段</h3>
-    <div id="sgN" class="chips" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px"></div>
+    <h3><em>3</em>設計師與服務<small style="font-weight:400;opacity:.6">（單剪／洗剪模式的服務文字由模式決定）</small></h3>
+    <div class="chips" id="cSty"></div>
+    <div class="chips" id="cSvc" style="margin-top:10px"></div>
   </section>
 
-  <details class="adv">
-    <summary>文字細節（常態用）</summary>
-    <div>
-      <label class="f">標籤<select id="sTag"></select></label>
-      <input class="tx hide" id="tc" placeholder="自訂標籤">
-      <label class="f">約滿後中間文字<select id="sFb"></select></label>
-      <input class="tx hide" id="fbc" placeholder="自訂大字（4 字內）">
-      <input class="tx hide" id="fbs" placeholder="自訂小字（用空白分成兩行）">
+  <section class="step">
+    <h3><em>4</em>外觀</h3>
+    <div class="seg" id="segTh">
+      <button data-th="auto">依時間自動</button>
+      <button data-th="white">白天</button>
+      <button data-th="dark">晚上</button>
     </div>
-  </details>
+    <label class="f">季節主題
+      <select id="sSeason">
+        <option value="auto">自動（依日期切換）</option>
+        <option value="default">預設</option>
+        <option value="nd">國慶</option>
+        <option value="ny">新春</option>
+        <option value="qx">七夕</option>
+        <option value="mid">中秋</option>
+        <option value="xmas">聖誕</option>
+      </select>
+    </label>
+    <div class="season-info" id="seasonInfo">目前：自動偵測中…</div>
+    <label class="sw"><input type="checkbox" id="fxOn"> 動態效果（飄落粒子、光澤、入場動畫）</label>
+    <label class="sw"><input type="checkbox" id="eink"> 電子紙模式（純黑白最清晰，推薦 Bigme）</label>
+    <label class="sw"><input type="checkbox" id="autoP"> 打開頁面時直接進入展示</label>
+  </section>
 
-  <details class="adv">
-    <summary>服務／設計師</summary>
+  <details class="adv" id="advN">
+    <summary>進階設定</summary>
     <div>
-      <label class="f">服務<select id="sSvc"></select></label>
-      <label class="f">設計師<select id="sSty"></select></label>
-    </div>
-  </details>
-
-  <details class="adv">
-    <summary>時段設定</summary>
-    <div>
-      <div class="g2"><label class="f">洗剪間隔<input type="number" id="cfD2" min="10" max="120"></label>
-      <label class="f">單剪間隔<input type="number" id="cfD1" min="10" max="120"></label></div>
-      <div class="g2"><label class="f">最晚時段<input type="time" id="cfL"></label>
-      <label class="f">價格<input type="number" id="cfP" min="0"></label></div>
-      <label class="f">電話<input class="tx" id="cfPh"></label>
-      <label class="f">名稱<input class="tx" id="cfNm"></label>
-      <label class="f">地址<input class="tx" id="cfAd"></label>
-      <label class="f">網址<input class="tx" id="cfUrl"></label>
-      <label class="f">備註<textarea class="tx" id="cfNote" rows="6"></textarea></label>
+      <h4>時間範本（本次唯讀）</h4>
+      <div style="overflow-x:auto"><table class="tp" id="tpT"></table></div>
+      <label class="f">洗剪最晚開始時間<input type="time" id="cfL"></label>
+      <div class="g2"><label class="f">單剪時長（分鐘）<input class="tx" type="number" inputmode="numeric" min="5" step="5" id="cfD1"></label>
+      <label class="f">洗剪時長（分鐘）<input class="tx" type="number" inputmode="numeric" min="5" step="5" id="cfD2"></label></div>
+      <div class="g2"><label class="f">單剪價格（元）<input class="tx" type="number" inputmode="numeric" min="0" id="cfP"></label>
+      <label class="f">公司電話<input class="tx" type="tel" id="cfPh"></label></div>
+      <h4>QR Code（掃描後可加入通訊錄，iPhone／Android 通用）</h4>
+      <label class="f">店名<input class="tx" id="cfNm"></label>
+      <label class="f">地址<input class="tx" id="cfAd" placeholder="請輸入店址"></label>
+      <label class="f">網站（數位名片頁）<input class="tx" type="url" id="cfUrl" placeholder="https://"></label>
+      <label class="f">名片備註（QR 內容）<textarea class="tx" id="cfNote" rows="8" style="resize:vertical;font-family:inherit"></textarea></label>
+      <div class="hint" id="qrInfo"></div>
       <div class="g2"><label class="f">晚間頁切換<input type="time" id="cfSw"></label>
       <label class="f">提早開放時切換<input type="time" id="cfSwE"></label></div>
       <label class="f">晚間頁說明文案<input class="tx" id="cfEv"></label>
@@ -940,21 +1039,17 @@ button, select, input { font: inherit; font-size: 15px; }
       <label class="sw"><input type="checkbox" id="live" checked> 使用即時時間</label>
       <label class="f">預覽星期<select id="simD"><option value="">依今天</option><option value="1">週一</option><option value="2">週二</option><option value="3">週三</option><option value="4">週四</option><option value="5">週五</option><option value="6">週六</option><option value="0">週日</option></select></label>
       <input type="range" id="sim" min="600" max="1230" step="5" value="1020" style="width:100%;margin-top:10px">
+      <div id="simt" class="sync"></div>
     </div>
   </details>
 
-  <details class="adv">
-    <summary>其他</summary>
-    <div>
-      <label class="sw"><input type="checkbox" id="fx" checked> 動畫效果</label>
-      <label class="sw"><input type="checkbox" id="eink"> 電子紙模式</label>
-      <label class="sw"><input type="checkbox" id="autoP"> 開啟自動全螢幕</label>
-      <label class="sw"><input type="checkbox" id="asw"> 自動切換日夜</label>
-      <label class="f">季節主題<select id="sSeason"><option value="auto">自動</option><option value="default">預設</option><option value="nd">國慶</option><option value="ny">新春</option><option value="qx">七夕</option><option value="mid">中秋</option><option value="xmas">聖誕</option></select></label>
-    </div>
-  </details>
-
-  <button class="gobtn" id="goP">全螢幕展示</button>
+  <div class="sync" id="syncSt" style="margin:10px 0 0">同步：等待 Google 試算表…</div>
+  <div style="margin:8px 0"><a href="https://docs.google.com/spreadsheets/d/1nheQIQElcwYAf6EG-pxT__13DYUWz-ODzTK-qFbvS9g/edit" target="_blank" style="color:var(--gold);font-size:13px">開啟 Google 試算表</a></div>
+  <button class="bigb" onclick="pushToSheet()" style="margin-top:6px">推送到展示（Bigme 更新）</button>
+  <div class="go">
+    <button class="gobtn" id="bFull">▶ 開始櫥窗展示</button>
+    <small>展示中長按畫面右上角 1.5 秒即可回到設定</small>
+  </div>
  </aside>
 </main>
 
@@ -964,7 +1059,7 @@ button, select, input { font: inherit; font-size: 15px; }
 <script>
 var $=function(i){return document.getElementById(i)};
 var STY=[['NEO','美髮師','資深型格髮藝設計'],['EVIN','美髮師','專業髮藝設計'],['現場安排','','依現場狀況安排設計師']];
-var SVC=[['男士剪髮','佾落輪廓 / 專業剪裁'],['專屬剪裁','佾落輪廓 / 專業剪裁'],['設計剪裁','輪廓設計 / 專業剪裁'],['全項目','剪・染・熨・護(洗髮除外)']];
+var SVC=[['男士剪髮','俐落輪廓 / 專業剪裁'],['專屬剪裁','俐落輪廓 / 專業剪裁'],['設計剪裁','輪廓設計 / 專業剪裁'],['全項目','剪・染・燙・護(洗髮除外)']];
 var SUB=['歡迎預約','男女皆宜','專屬服務','一對一服務'];
 var TAG=['今日限定空檔','今日限定・席位開放','當日預約・席位有限','自訂'];
 var FB=[['當日候位','依現場狀況\n彈性安排',0],['僅限預約','歡迎預約\n明日時段',1],['預約優先','敬請事先\n預約洽詢',1],['自訂','',0]];
@@ -972,8 +1067,8 @@ var HT0=['今日免預約・男士單剪','今日加開設計剪裁','今日席�
 var HT2=['新春特別檔期','新春限定預約','新春席位開放','自訂'];
 function mt(n){var e=EV(),H=e===1?HT1:e===2?HT2:HT0,i=S.ht[e]||0,t=i===H.length-1?(S.hc[e]||H[0]):H[i];return t.replace(/\bN\b/g,n)}
 var WLK=['路過貴賓請洽櫃檯\n依到場順序入座','路過貴賓歡迎洽詢\n依到場順序入座','自訂'];
-var D={v:0,si:0,vi:0,sub:[0,1,2],ti:0,wi:0,th:'auto',wf:'18:00',wt:'06:00',day:'',a:[],b:[],c:[],prev:null,ht:[0,0,0],hc:['','',''],nd:'',season:'auto',sc:'',dc:'',tc:'',wc:'',fb:0,fbc:'',fbs:'',fx:true,autoP:false,asw:true,on1:true,on2:true,early:false,o1:[],o2:[],x1:[],x2:[],d1:0,d2:0,eink:false,cfg:{s1:20,s2:30,d1:20,d2:60,last:'17:30',sw:'18:30',swE:'18:00',pr:700,ph:'02-26318709',nm:'WEa 髮粧',ad:'',url:'https://www.instagram.com/wea.phs/',note:"營業時間｜11:00–20:30\n18:30 前｜專業剪髮（建議預約）\n18:30 後｜基礎剪髮（依現場安排，請先來電）\n男士基礎剪髮｜$700\n男士專業剪髮｜$900\n女士專業剪髮｜$900\n女士基礎護理加購｜+$600\n基礎剪髮請先自行清潔頭髮\n洗髮護理｜$800（含洗髮及基礎髮質保養）\n頭皮／髮質基礎養護｜$1,200（含洗髮）\n養護不含剪髮及造型吹整\n染熨、進階養護｜請先來電諮詢",noteV:4,ev:'以下時段僅提供基礎剪髮服務,以維持現有髮型為主。',ft:'實際服務時間以現場安排為準・當日服務請先來電',tgW:'預約',tgA:'預約',tgE:'現場詢問'}};
-var S=JSON.parse(JSON.stringify(D)),KEY='wea-v9';
+var D={v:0,si:0,vi:0,sub:[0,1,2],ti:0,wi:0,th:'auto',wf:'18:00',wt:'06:00',day:'',a:[],b:[],c:[],prev:null,ht:[0,0,0],hc:['','',''],nd:'',season:'auto',sc:'',dc:'',tc:'',wc:'',fb:0,fbc:'',fbs:'',fx:true,autoP:false,asw:true,on1:true,on2:true,early:false,o1:[],o2:[],x1:[],x2:[],d1:0,d2:0,eink:false,cfg:{s1:20,s2:30,d1:20,d2:60,last:'17:30',sw:'18:30',swE:'18:00',pr:700,ph:'02-26318709',nm:'WEa 髮粧',ad:'',url:'https://www.instagram.com/wea.phs/',note:"營業時間｜11:00–20:30\n18:30 前｜專業剪髮（建議預約）\n18:30 後｜基礎剪髮（依現場安排，請先來電）\n男士基礎剪髮｜$700\n男士專業剪髮｜$900\n女士專業剪髮｜$900\n女士基礎護理加購｜+$600\n基礎剪髮請先自行清潔頭髮\n洗髮護理｜$800（含洗髮及基礎髮質保養）\n頭皮／髮質基礎養護｜$1,200（含洗髮）\n養護不含剪髮及造型吹整\n染燙、進階養護｜請先來電諮詢",noteV:4,ev:'以下時段僅提供基礎剪髮服務,以維持現有髮型為主。',ft:'實際服務時間以現場安排為準・當日服務請先來電',tgW:'預約',tgA:'預約',tgE:'現場詢問'}};
+var S=JSON.parse(JSON.stringify(D)),KEY='wea-v8';
 var boxHTML='',introKey='',seasonNow='',darkNow=false;
 
 function pad(n){return n<10?'0'+n:''+n}
@@ -993,35 +1088,106 @@ function detectSeason(){
   if(m===12&&day>=24&&day<=26)return{key:'xmas',name:'聖誕（深綠金主題）'};
   if(m===1&&day===1)return{key:'ny',name:'元旦／新春氛圍'};
   // 七夕、中秋為農曆節日，先用固定區間示意
-  if(m===8&&day>=10&&day<=20)return{key:'qx',name:'七夕氛圍'};
-  if(m===9&&day>=10&&day<=25)return{key:'mid',name:'中秋氛圍'};
+  if(m===8&&day>=1&&day<=15)return{key:'qx',name:'七夕氛圍（柔粉）'};
+  if(m===9&&day>=15&&day<=30)return{key:'mid',name:'中秋氛圍（深藍暖金）'};
+  if(m===2&&day>=1&&day<=20)return{key:'ny',name:'新春氛圍（紅金）'};
   return{key:'default',name:'預設日夜主題'};
 }
 
-function wkend(){var d=new Date();return [0,6].indexOf(d.getDay())>=0}
+function cd(a,k){for(var i=0;i<a.length;i++){if(a[i].slice(0,5)===k)return 3}return 0}
+function cset(a,k,c){for(var i=a.length-1;i>=0;i--){if(a[i].slice(0,5)===k)a.splice(i,1)}if(c>0)a.push(k+'|'+c)}
+function rows(L,cls){return L.length?'<div class="'+cls+'"><span>'+L.join('・')+'</span></div>':''}
+function CL(v){return v===2?1230:v===0?1185:1170}
+function ST(v){return v===0?20:v===1?60:30}
 function AR(v){return v===2?S.c:v===1?S.b:S.a}
-function slots(v){var a=AR(v);return a?a.slice():[]}
-function CL(v){return hm(S.cfg.last)}
-function cd(a,k){return a.indexOf(k)>=0}
-function past(v,k,m){var t=hm(k);return m>t+GR(v)}
-function pastN(sv,t,m){return m>t+(sv===1?5:10)}
-function hit(t){return false}
-function has(a,k){return a&&a.indexOf(k)>=0}
-function setS(sv,k,op){var a=sv===1?S.o1:S.o2;if(op){if(!has(a,k))a.push(k)}else{var i=a.indexOf(k);if(i>=0)a.splice(i,1)}}
-function clickSl(sv,k){var a=sv===1?S.o1:S.o2,x=sv===1?S.x1:S.x2;if(has(a,k)){var i=a.indexOf(k);a.splice(i,1);if(!has(x,k))x.push(k)}else if(has(x,k)){var i=x.indexOf(k);x.splice(i,1)}else a.push(k);save();render()}
-function tplW(){var a=[],t=hm('11:00');while(t<=hm('17:00')){a.push(t);t+=60}return a}
-function tplS(){var a=[],t=hm('11:00');while(t<=hm('19:00')){a.push(t);t+=20}return a}
-function openW(k){return []}
-function esc(s){return (s||'').replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>')}
-function dur(m){if(m<60)return m+'分';var h=m/60|0,r=m%60;return h+'小時'+(r?' '+r+'分':'')}
-function retrig(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
-function playIntro(){document.body.classList.add('intro');setTimeout(function(){document.body.classList.remove('intro')},2000)}
-function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2200)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{var s=localStorage.getItem(KEY);if(s)S=Object.assign(JSON.parse(JSON.stringify(D)),JSON.parse(s))}catch(e){}}
-function norm(){}
-function fit(){}
+function SA(v,r){if(v===2)S.c=r;else if(v===1)S.b=r;else S.a=r}
+function slots(v){var r=[];for(var t=660;t<=(v===1?1140:CL(v));t+=ST(v))r.push(f(t));return r}
+function past(v,k,m){var t=hm(k);if(m>CL(v))return true;if(v===1)return cd(AR(1),f(t+60))>0?m>t+40:m>=t;return m>t+GR(v)}
+function GR(v){return v===0?5:10}
+function fill(id,arr){var s=$(id);arr.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.textContent=t;s.appendChild(o)})}
+function chips(id,arr,on,fn){var b=$(id);b.innerHTML='';arr.forEach(function(x,i){var c=document.createElement('button');c.className='c'+(on(i)?' on':'');c.textContent=x[0]||x;c.onclick=function(){fn(i)};b.appendChild(c)})}
+var SCRIPT_URL=''; // 部署 Apps Script 後貼上網址
+function pushToSheet(){
+  if(!SCRIPT_URL){toast('請先設定 Apps Script 網址');return}
+  var s=shared();
+  fetch(SCRIPT_URL,{method:'POST',body:s}).then(function(){toast('已推送到展示');syncMsg('☁ 已推送')}).catch(function(){toast('推送失敗')});
+}
+var SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=設定';
+var lastSheet='';
+function pollSheet(){
+  fetch(SHEET_URL).then(function(r){return r.text()}).then(function(txt){
+    var lines=txt.split('\n');
+    var json=lines.length>1?lines[1].replace(/^"|"$/g,'').replace(/""/g,'"'):'';
+    if(!json||json===lastSheet||json==='{}')return;
+    try{
+      var q=JSON.parse(json);
+      var keep=S.autoP;
+      S=Object.assign(JSON.parse(JSON.stringify(D)),q);S.autoP=keep;
+      norm();lastSheet=json;syncMsg('☁ 已從 Google 試算表同步');render();
+    }catch(e){syncMsg('⚠ 試算表內容無法解析')}
+  }).catch(function(){syncMsg('⚠ 無法讀取試算表（請確認已分享為「知道連結的使用者可檢視」）')});
+}
+setInterval(pollSheet,25000);
+setTimeout(pollSheet,3000);
 
+/* ========== 多裝置同步（Claude artifact db）：遠端裝置改設定，櫥窗那台即時更新 ========== */
+var DOC=null,CID=Math.random().toString(36).slice(2),wTm=0,lastSync='',busy=false,again=false,synced=false;
+function shared(){var o=JSON.parse(JSON.stringify(S));delete o.autoP;return JSON.stringify(o)}
+function syncMsg(t){var e=$('syncSt');if(e)e.textContent=t}
+function push(){if(!DOC||!synced)return;clearTimeout(wTm);wTm=setTimeout(flush,500)}
+function flush(){
+  if(busy){again=true;return}
+  var s=shared();if(s===lastSync)return;
+  busy=true;
+  DOC.set({cid:CID,t:Date.now(),s:s}).then(function(){lastSync=s;syncMsg('☁ 多裝置同步中')}).catch(function(){syncMsg('⚠ 同步失敗，僅存在本機')}).then(function(){busy=false;if(again){again=false;flush()}});
+}
+function applyRemote(snap){
+  if(!snap.exists){synced=true;flush();return}
+  var d=snap.data()||{};
+  if(d.cid===CID||typeof d.s!=='string'||d.s===lastSync){synced=true;return}
+  var q;try{q=JSON.parse(d.s)}catch(e){synced=true;return}
+  var keep=S.autoP;
+  S=Object.assign(JSON.parse(JSON.stringify(D)),q);S.autoP=keep;
+  norm();
+  lastSync=shared();synced=true;syncMsg('☁ 多裝置同步中');
+  render();
+}
+(function connect(n){
+  if(!(window.claude&&window.claude.use)){if(n<20)setTimeout(function(){connect(n+1)},500);else syncMsg('同步：僅本機（未連線）');return}
+  window.claude.use('db').then(function(db){
+    if(!db){syncMsg('同步：僅本機（需登入 Claude 才能同步）');return}
+    DOC=db.doc('state/main');
+    DOC.onSnapshot(applyRemote,function(){syncMsg('⚠ 同步中斷，僅存在本機')});
+  }).catch(function(){syncMsg('同步：僅本機（未連線）')});
+})(0);
+function retrig(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+function playIntro(){retrig($('frame'),'intro')}
+function dur(d){return d<60?d+' 分鐘':(d/60|0)+' 小時'+(d%60?' '+d%60+' 分':'')}
+function period(k){var h=hm(k)/60;return h<12?'上午':h<17?'下午':'晚間'}
+var tt=0;function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('show')},3800)}
+
+
+/* ========== v8：依星期範本 + 單剪／洗剪 ========== */
+function norm(){if(S.v!==2)S.v=0;delete S.e;S.ht=S.ht.slice(0,3);S.hc=S.hc.slice(0,3);var oc=S.cfg||{};S.cfg=Object.assign({},D.cfg,oc);if(S.cfg.url==='https://claude.ai/artifact/LjhZgAPPV2q5ELzvUNzn5Z')S.cfg.url=D.cfg.url;if(oc.noteV!==4){S.cfg.note=D.cfg.note;S.cfg.noteV=4}['o1','o2','x1','x2'].forEach(function(k){if(!Array.isArray(S[k]))S[k]=[]})}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function dow(){var s=$('simD').value;return s===''?new Date().getDay():+s}
+function wkend(){return dow()%6===0}
+function tplW(){var C=S.cfg,r=[],e=hm(C.last);for(var t=wkend()?780:660;t<=e;t+=C.s2)r.push(t);return r}
+function tplS(){var C=S.cfg,r=[],t;if(wkend())for(t=600;t<=700;t+=C.s1)r.push(t);if(S.early)for(t=1080;t<=1100;t+=C.s1)r.push(t);for(t=1120;t<=1180;t+=C.s1)r.push(t);return r}
+function has(a,k){return a.indexOf(k)>=0}
+function del(a,k){var i=a.indexOf(k);if(i>=0)a.splice(i,1)}
+function same(){return S.d1===S.d2||S.d1===2||S.d2===2}
+function hit(t){if(!same())return 0;var C=S.cfg;for(var i=0;i<S.o2.length;i++){var w=hm(S.o2[i]);if(t<w+C.d2&&w<t+C.d1)return w}return 0}
+function pastN(sv,t,m){return m>t+(sv===1?5:10)}
+function setS(sv,k,on){var O=sv===1?S.o1:S.o2,X=sv===1?S.x1:S.x2;del(O,k);del(X,k);(on?O:X).push(k)}
+function openW(k){var t=hm(k),C=S.cfg,c=[];setS(2,k,1);S.o1.slice().forEach(function(j){var u=hm(j);if(same()&&u<t+C.d2&&t<u+C.d1){setS(1,j,0);c.push(j)}});return c}
+function clean(){var a=tplS(),b=tplW();S.o2=S.o2.filter(function(k){return b.indexOf(hm(k))>=0});S.o1=S.o1.filter(function(k){return a.indexOf(hm(k))>=0&&!hit(hm(k))})}
+function clickSl(sv,k){
+  var O=sv===1?S.o1:S.o2;
+  if(has(O,k)){setS(sv,k,0);return}
+  if(sv===1){var w=hit(hm(k));if(w){toast('請先關閉 '+f(w)+' 洗剪');return}setS(1,k,1)}
+  else{var c=openW(k);if(c.length)toast('已取消重疊的單剪：'+c.join('、'))}
+}
 function applyTpl(){
   var m=nowM(),sk=[],cn=[];
   if(S.on2)tplW().forEach(function(t){var k=f(t);if(pastN(2,t,m)||has(S.x2,k)||has(S.o2,k))return;cn=cn.concat(openW(k))});
@@ -1042,7 +1208,7 @@ function rnN(m,seasonKey){
     var FBn=S.fb>=FB.length-1,fo=FB[Math.min(S.fb,FB.length-1)];
     html='<div class="big-time">'+esc(FBn?(S.fbc||FB[0][0]):fo[0])+'</div>';note=FBn?(S.fbs||'').replace(/\s+/g,'\n'):fo[1];
   }else{
-    html=(ev?'<div class="evt">'+esc(C.ev)+'</div>':'')+(W.length?blk('專業剪髮',C.tgW,W,''):'')+(A.length?blk('單剪',ev?C.tgE:C.tgA,A,C.pr+'元・約 '+C.d1+'分鐘'):'');
+    html=(ev?'<div class="evt">'+esc(C.ev)+'</div>':'')+(W.length?blk('專業剪髮',C.tgW,W,''):'')+(A.length?blk('單剪',ev?C.tgE:C.tgA,A,C.pr+' 元・約 '+C.d1+' 分鐘'):'');
     var d=hm(W.concat(A).sort()[0])-m;
     $('oBadge').classList.toggle('soon',d>0);
     $('oBadgeT').textContent=d<=0?'目前開放中':'最快 '+dur(d)+'後開始';
@@ -1053,7 +1219,7 @@ function rnN(m,seasonKey){
   $('oNote').textContent=note;$('oNote').style.display=note?'block':'none';
   $('oSlot').classList.toggle('full',!n);
   $('oSvc').textContent=W.length&&A.length?'專業剪髮・單剪':W.length?'專業剪髮':A.length?'單剪':'預約制服務';
-  $('oSd').textContent='佾落輪廓 / 專業剪裁';
+  $('oSd').textContent='俐落輪廓 / 專業剪裁';
   var s1=STY[S.d1],s2=STY[S.d2];$('oName').textContent=S.d1===S.d2?s1[0]:s1[0]+'・'+s2[0];$('oTitle').textContent=s1[1]||s2[1];$('oTd').textContent=S.d1===S.d2?s1[2]:'';
   drawQr(C);
   var ft=C.ft.split('・');$('oWe').style.display='none';$('oWz').textContent=ft[0];$('oWalk').textContent=ft.slice(1).join('・')+'・掃描右側 QR 加入手機通訊錄，查看服務與價目';
@@ -1082,8 +1248,83 @@ function rnN(m,seasonKey){
     if(!el.children.length)el.innerHTML='<div class="sync" style="grid-column:1/-1">今天沒有可設定的時段</div>';
   }
   grid($('sgW'),2,tplW());grid($('sgS'),1,tplS());
+  chips('cD1',STY,function(i){return i===S.d1},function(i){S.d1=i;render()});
+  chips('cD2',STY,function(i){return i===S.d2},function(i){S.d2=i;render()});
+  var CF={cfL:'last',cfSw:'sw',cfSwE:'swE',cfD1:'d1',cfD2:'d2',cfP:'pr',cfPh:'ph',cfNm:'nm',cfAd:'ad',cfUrl:'url',cfNote:'note',cfEv:'ev',cfFt:'ft',cfTW:'tgW',cfTA:'tgA',cfTE:'tgE'};
+  Object.keys(CF).forEach(function(id){var e=$(id);if(document.activeElement!==e)e.value=C[CF[id]]});
+  function cnt(a,b,s){var c=0;for(var t=a;t<=b;t+=s)c++;return c}
+  var le=hm(C.last),rs=[['項目','平日（週一至週五）','六日'],
+   ['單剪（早）','無','10:00–11:40，共 '+cnt(600,700,C.s1)+' 格'],
+   ['洗剪',f(660)+'–'+C.last+' 開始，共 '+cnt(660,le,C.s2)+' 格',f(780)+'–'+C.last+' 開始，共 '+cnt(780,le,C.s2)+' 格；12:00–13:00 不開放'],
+   ['晚間頁切換',C.sw,C.sw+'（假設）'],
+   ['單剪（晚）','18:40–19:40，共 '+cnt(1120,1180,C.s1)+' 格','同平日（假設）'],
+   ['提早開放','額外 18:00、18:20；切換改 '+C.swE,'同平日（假設）'],
+   ['格子間隔／時長','單剪 '+C.s1+'／'+C.d1+' 分；洗剪 '+C.s2+'／'+C.d2+' 分','同左']];
+  $('tpT').innerHTML=rs.map(function(r,i){var q=i?'td':'th';return'<tr><'+q+'>'+r.join('</'+q+'><'+q+'>')+'</'+q+'></tr>'}).join('');
 }
-function clean(){var d=today();if(S.day!==d){S.day=d;S.o1=[];S.o2=[];S.x1=[];S.x2=[];save()}}
+
+/* ========== QR Code（離線產生，內容為 tel: 電話連結） ========== */
+var qrKey='';
+function vcard(C,lv){
+  lv=lv||0;
+  var e=function(t){return String(t).replace(/\\/g,'\\\\').replace(/[,;]/g,'\\$&').replace(/\r?\n/g,'\\n')},tel=String(C.ph).replace(/[^\d+]/g,'');
+  var L=['BEGIN:VCARD','VERSION:3.0','FN:'+e(C.nm),'N:'+e(C.nm)+';;;;','ORG:'+e(C.nm),'TEL;TYPE=WORK,VOICE:'+tel];
+  if(C.ad)L.push('ADR;TYPE=WORK:;;'+e(C.ad)+';;;');
+  if(lv<2&&C.url)L.push('URL:'+String(C.url).trim());
+  if(lv<1&&C.note)L.push('NOTE:'+e(C.note));
+  L.push('END:VCARD');return L.join('\r\n');
+}
+function drawQr(C){
+  var e=$('qrSvg'),h=$('qrInfo'),t,lv,ok=0;
+  for(lv=0;lv<3&&!ok;lv++){t=vcard(C,lv);if(t===qrKey)return;try{var svg=qrSvg(t);ok=1;qrKey=t;e.innerHTML=svg;h.textContent='QR 內容 '+new TextEncoder().encode(t).length+' bytes（建議 ≤ 640：QR 已放大；再長會變密、舊手機較難掃）'+(lv?'；內容過長，已省略'+(lv===1?'備註':'備註與網址'):'')}catch(x){}}
+  if(!ok){try{qrKey='';e.innerHTML=qrSvg('tel:'+String(C.ph).replace(/[^\d+]/g,''));h.textContent='⚠ 資料太長，QR 只保留電話，請縮短地址或網址。'}catch(y){e.innerHTML=''}}
+}
+function qrSvg(text){
+  var by=Array.from(new TextEncoder().encode(text)),i,j,ver=0;
+  var T=[0,[7,1,19,0,0],[10,1,34,0,0],[15,1,55,0,0],[20,1,80,0,0],[26,1,108,0,0],[18,2,68,0,0],[20,2,78,0,0],[24,2,97,0,0],[30,2,116,0,0],[18,2,68,2,69],[20,4,81,0,0],[24,2,92,2,93],[26,4,107,0,0],[30,3,115,1,116],[22,5,87,1,88],[24,5,98,1,99],[28,1,107,5,108],[30,5,120,1,121],[28,3,113,4,114],[28,3,107,5,108],[28,4,116,4,117],[28,2,111,7,112],[30,4,121,5,122],[30,6,117,4,118],[26,8,106,4,107]];
+  var AP=[0,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110]];
+  for(i=1;i<26;i++){var t=T[i];if(Math.ceil((4+(i<10?8:16)+8*by.length)/8)<=t[1]*t[2]+t[3]*t[4]){ver=i;break}}
+  if(!ver)throw 0;
+  var tb=T[ver],ecn=tb[0],sizes=[];for(i=0;i<tb[1];i++)sizes.push(tb[2]);for(i=0;i<tb[3];i++)sizes.push(tb[4]);
+  var dc=sizes.reduce(function(a,b){return a+b},0),bits=[];
+  function pb(v,n){for(var q=n-1;q>=0;q--)bits.push((v>>q)&1)}
+  pb(4,4);pb(by.length,ver<10?8:16);by.forEach(function(b){pb(b,8)});
+  for(i=0;i<4&&bits.length<dc*8;i++)bits.push(0);
+  while(bits.length%8)bits.push(0);
+  for(i=0;bits.length<dc*8;i++)pb(i%2?0x11:0xEC,8);
+  var cw=[];for(i=0;i<dc;i++){var v=0;for(j=0;j<8;j++)v=v*2+bits[i*8+j];cw.push(v)}
+  var ex=[],lg=[],x=1;for(i=0;i<255;i++){ex[i]=x;lg[x]=i;x<<=1;if(x>255)x^=0x11D}
+  function mul(a,b){return a&&b?ex[(lg[a]+lg[b])%255]:0}
+  var g=[1];for(i=0;i<ecn;i++){var ng=[];for(j=0;j<=g.length;j++)ng.push(0);for(j=0;j<g.length;j++){ng[j]^=g[j];ng[j+1]^=mul(g[j],ex[i])}g=ng}
+  var D=[],E=[],pos=0;
+  sizes.forEach(function(sz){var dd=cw.slice(pos,pos+sz);pos+=sz;var r=[];for(var q=0;q<ecn;q++)r.push(0);
+    dd.forEach(function(b){var f=b^r[0];r.shift();r.push(0);for(var q=0;q<ecn;q++)r[q]^=mul(g[q+1],f)});D.push(dd);E.push(r)});
+  var fin=[],mx=Math.max.apply(null,sizes);
+  for(i=0;i<mx;i++)D.forEach(function(d){if(i<d.length)fin.push(d[i])});
+  for(i=0;i<ecn;i++)E.forEach(function(d){fin.push(d[i])});
+  var N=17+4*ver,M=[],F=[];for(i=0;i<N;i++){M.push([]);F.push([]);for(j=0;j<N;j++){M[i].push(false);F[i].push(false)}}
+  function sf(xx,yy,v){if(xx<0||yy<0||xx>=N||yy>=N)return;M[yy][xx]=v;F[yy][xx]=true}
+  for(i=0;i<N;i++){sf(6,i,i%2===0);sf(i,6,i%2===0)}
+  [[3,3],[N-4,3],[3,N-4]].forEach(function(c){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var d=Math.max(Math.abs(dx),Math.abs(dy));sf(c[0]+dx,c[1]+dy,d!==2&&d!==4)}});
+  var ap=AP[ver],la=ap.length-1;
+  for(i=0;i<ap.length;i++)for(j=0;j<ap.length;j++){if(i===0&&j===0||i===0&&j===la||i===la&&j===0)continue;
+    for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)sf(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+  for(i=0;i<9;i++){F[8][i]=true;F[i][8]=true}
+  for(i=0;i<8;i++){F[8][N-1-i]=true;F[N-1-i][8]=true}
+  if(ver>=7){var rv=ver;for(i=0;i<12;i++)rv=(rv<<1)^((rv>>11)*0x1F25);var vb=(ver<<12)|rv;
+    for(i=0;i<18;i++){var bt=((vb>>i)&1)===1,a=N-11+i%3,b=(i/3)|0;sf(a,b,bt);sf(b,a,bt)}}
+  var bi=0,tot=fin.length*8;
+  for(var rt=N-1;rt>=1;rt-=2){if(rt===6)rt=5;
+    for(var vt=0;vt<N;vt++)for(j=0;j<2;j++){var xx=rt-j,up=((rt+1)&2)===0,yy=up?N-1-vt:vt;
+      if(!F[yy][xx]){var bit=bi<tot?((fin[bi>>3]>>(7-(bi&7)))&1):0;bi++;M[yy][xx]=!!bit!==((xx+yy)%2===0)}}}
+  var dt=8,rm=dt;for(i=0;i<10;i++)rm=(rm<<1)^((rm>>9)*0x537);
+  var fm=((dt<<10)|rm)^0x5412;function fb(q){return((fm>>q)&1)===1}
+  for(i=0;i<=5;i++)sf(8,i,fb(i));sf(8,7,fb(6));sf(8,8,fb(7));sf(7,8,fb(8));for(i=9;i<15;i++)sf(14-i,8,fb(i));
+  for(i=0;i<8;i++)sf(N-1-i,8,fb(i));for(i=8;i<15;i++)sf(8,N-15+i,fb(i));sf(8,N-8,true);
+  var p='',Q=4;for(i=0;i<N;i++)for(j=0;j<N;j++)if(M[i][j])p+='M'+(j+Q)+' '+(i+Q)+'h1v1h-1z';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(N+2*Q)+' '+(N+2*Q)+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>';
+}
+var rq=0;function render(){if(rq)return;rq=1;requestAnimationFrame(function(){rq=0;rn()})}
 function rn(){
   if(S.day!==today()){
     if(S.a.length||S.b.length||S.c.length)S.prev={a:S.a,b:S.b,c:S.c};
@@ -1102,35 +1343,250 @@ function rn(){
   if(S.season==='auto'){var dt=detectSeason();seasonKey=dt.key;seasonName='自動 → '+dt.name}
   else if(S.season&&S.season!=='default'){seasonKey=S.season;seasonName='手動 → '+({nd:'國慶',ny:'新春',qx:'七夕',mid:'中秋',xmas:'聖誕'}[S.season]||S.season)}
   if(seasonKey!=='default')document.body.classList.add('theme-'+seasonKey);
+  $('seasonInfo').textContent='目前：'+seasonName+'（'+today()+'）';
+  if(seasonKey!==seasonNow||!w!==darkNow){seasonNow=seasonKey;darkNow=!w;pTheme()}
 
-  rnN(m,seasonKey);
-}
-function render(){if(rq)return;rq=1;requestAnimationFrame(function(){rq=0;rn()})}
-var rq=0;
-function drawQr(C){
-  // simplified QR placeholder - in real use the full QR gen is included
-  var el=$('qrSvg');if(!el)return;
-  el.innerHTML='<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/><text x="50" y="55" text-anchor="middle" font-size="12" fill="#000">QR</text></svg>';
-}
-function enterP(anim){document.body.classList.add('present');if(anim)$('card').classList.add('intro')}
-function exitP(){document.body.classList.remove('present')}
-function isP(){return document.body.classList.contains('present')}
+  var st,sv,sb;if(S.v!==2)rnN(m,seasonKey);else{st=STY[S.si];sv=SVC[S.vi];sb=S.sub.map(function(i){return SUB[i]}).filter(Boolean).concat(S.sc?[S.sc]:[]).join('　｜　');
+  var FBn=S.fb>=FB.length-1,fo=FB[Math.min(S.fb,FB.length-1)],fbBig=FBn?(S.fbc||FB[0][0]):fo[0],fbSm=FBn?(S.fbs||'').replace(/\s+/g,'\n'):fo[1];
+  var ap=closed||(!n&&!FBn&&fo[2]===1);
+  var showMulti=(v===1&&n>0)||(v!==1&&n>1),showFull=!n||ap;
 
-// init
-load();
-norm();
-fill('sTag',TAG);fill('sFb',FB.map(function(x){return x[0]}));fill('sHt',HT0);fill('sWlk',WLK);
-$('v0').onclick=function(){S.v=0;save();render()};
-$('v2').onclick=function(){S.v=2;save();render()};
+  $('oTtl').classList.toggle('show',showMulti||showFull);
+  $('oExclusive').style.display=(showMulti||showFull)?'none':'block';
+
+  var html,note;
+  if(closed||!n){
+    $('oTtl').textContent=closed?'今日已額滿':(v===0?'今日單剪已額滿':'今日預約已滿');
+    html='<div class="big-time">'+fbBig+'</div>';note=fbSm;
+  }else if(v===1){
+    $('oTtl').textContent=mt(n);
+    html=rows(L.map(function(k){return hm(k)<=m?'現在可入座':k}),'dr');note='✦ 今日僅餘 '+n+' 個時段・一對一專屬服務'+(S.sc?'・'+S.sc:'')+' ✦';
+  }else{
+    $('oTtl').textContent=mt(n);
+    html='<div class="big-time">'+L[0]+'</div>'+(n>1?rows(L.slice(1),'oth'):'');
+    note=v===0?'✦ 現場依序入座・'+(n>1?'今日共 '+n+' 個時段':'僅此 1 個時段')+(S.sc?'・'+S.sc:'')+' ✦':(sb?'✦ '+sb+' ✦':n>1?'✦ 今日共 '+n+' 個專屬時段 ✦':'✦ '+period(L[0])+'限定專屬時段 · 僅此 1 席名額 ✦');
+  }
+  if(html!==boxHTML){boxHTML=html;$('oBox').innerHTML=html;retrig($('oBox'),'swap')}
+  $('oNote').textContent=note;$('oNote').style.display=note?'block':'none';
+  $('oTtl').classList.toggle('long',$('oTtl').textContent.length>12);
+  $('oSlot').classList.toggle('full',closed||!n);
+
+  // 倒數徽章：製造「現在就可以進來」的急迫感
+  if(n&&!closed){
+    var d=hm(L[0])-m,bd=$('oBadge');
+    bd.classList.toggle('soon',d>0);
+    $('oBadgeT').textContent=d<=0?'現在即可入座':(v===0?'最快 '+dur(d)+'後可入座':(v===1&&n>1?'最快 '+L[0]+' · ':'')+'還有 '+dur(d)+'開始');
+  }
+
+  $('oEn').textContent=(seasonKey==='ny'||seasonKey==='nd'||v===2)?(seasonKey==='nd'?'NATIONAL DAY':'LUNAR NEW YEAR'):"TODAY'S APPOINTMENT";
+  $('oTag').textContent=S.ti===TAG.length-1?(S.tc||TAG[0]):TAG[S.ti];
+  $('oName').textContent=st[0];$('oTitle').textContent=st[1];$('oTd').textContent=st[2];
+  var sn=v===0?['男士單剪','700 元 ・ 約 20 分鐘']:v===1?SVC[2]:sv;
+  $('oSvc').textContent=sn[0];$('oSd').textContent=v===0?sn[1]:(S.dc||sn[1]);
+
+  var wt=S.wi>=WLK.length-1?(S.wc||WLK[0]).replace(/\s+/g,'\n'):WLK[S.wi];
+  $('oWe').textContent=ap?'BY APPOINTMENT':'WELCOME WALK-IN';
+  $('oWz').textContent=ap?'預約制服務':'歡迎光臨';
+  $('oWalk').textContent=(ap?'敬請事先預約\n感謝您的體諒':wt).replace(/\n/g,'・');
+  $('oWalkWrap').classList.toggle('show',ap||S.wi<WLK.length-1);
+
+  var ik=v+'|'+seasonKey;if(ik!==introKey){introKey=ik;playIntro()}}
+
+  // ===== 設定面板 =====
+  var stx=$('status');
+  if(S.v===2){stx.classList.toggle('warn',!closed&&!n);stx.textContent=closed?'營業時間已結束，畫面顯示「今日已額滿」。':!n?'⚠ 還沒開放任何時段 → 畫面會顯示「今日預約已滿」。請到步驟 2 點選時段。':'✓ 畫面顯示 '+n+' 個時段，最近 '+L[0]+'・'+st[0]+'・'+sv[0];}
+
+  ['v0','v2'].forEach(function(id,i){$(id).className='mode'+(v===i*2?' on':'')});
+
+  var sg=$('sg'),arr=AR(v);sg.innerHTML='';
+  slots(v).forEach(function(k){
+    if(past(v,k,m))return;
+    var e=document.createElement('button'),c=cd(arr,k);
+    e.innerHTML=k+'<small>'+(c?'✓ 開放':'—')+'</small>';
+    e.className='sb'+(c?' on':'');
+    e.onclick=function(){cset(arr,k,cd(arr,k)?0:3);render()};
+    sg.appendChild(e);
+  });
+  if(!sg.children.length)sg.innerHTML='<div class="sync" style="grid-column:1/-1">今天已無可開放的時段</div>';
+  $('sgT').textContent=(v===1?'今天剩下的整點':v===2?'過年檔期開放時段':'今天開放的單剪時段')+(closed?'・營業時間已結束':'');
+  $('sPrev').disabled=!S.prev;
+
+  chips('cSty',STY,function(i){return i===S.si},function(i){S.si=i;render()});
+  chips('cSvc',SVC,function(i){return i===S.vi},function(i){S.vi=i;render()});
+  chips('cSub',SUB,function(i){return S.sub.indexOf(i)>=0},function(i){var j=S.sub.indexOf(i);if(j<0)S.sub.push(i);else S.sub.splice(j,1);render()});
+  [].forEach.call(document.querySelectorAll('#segTh button'),function(b){b.classList.toggle('on',b.dataset.th===S.th)});
+
+  var Hs=$('sHt'),Hh=v===1?HT1:v===2?HT2:HT0;
+  if(Hs.dataset.v!==''+v){Hs.innerHTML='';Hh.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.textContent=t;Hs.appendChild(o)});Hs.dataset.v=v}
+  Hs.value=S.ht[v]||0;
+  $('hc').value=S.hc[v]||'';$('hc').classList.toggle('hide',(S.ht[v]||0)!==Hh.length-1);
+  $('nd').value=S.nd;$('nd').classList.toggle('hide',v!==2);
+  $('sTag').value=S.ti;$('tc').value=S.tc;$('tc').classList.toggle('hide',S.ti!==TAG.length-1);
+  $('sWlk').value=Math.min(S.wi,WLK.length-1);$('wc').value=S.wc;$('wc').classList.toggle('hide',S.wi<WLK.length-1);
+  $('sFb').value=Math.min(S.fb,FB.length-1);$('fbc').value=S.fbc;$('fbs').value=S.fbs;
+  $('fbc').classList.toggle('hide',S.fb<FB.length-1);$('fbs').classList.toggle('hide',S.fb<FB.length-1);
+  $('sc').value=S.sc;$('dc').value=S.dc;$('wf').value=S.wf;$('wt').value=S.wt;
+  $('sSeason').value=S.season||'auto';$('fxOn').checked=!!S.fx;$('eink').checked=!!S.eink;$('autoP').checked=!!S.autoP;
+  $('simt').textContent='預覽時間 '+f(+$('sim').value);$('sim').disabled=$('live').checked;
+  fit();save();
+}
+
+function fit(){
+  var c=$('card'),r=document.documentElement;
+  if(isP()){
+    var fr=$('frame'),top=innerWidth/100,rr=top,avail=c.offsetHeight;
+    fr.style.flex='none';fr.style.height='auto';
+    for(var i=0;i<6;i++){
+      r.style.fontSize=rr+'px';
+      var cst=getComputedStyle(c),
+          nd=fr.offsetHeight+parseFloat(cst.paddingTop)+parseFloat(cst.paddingBottom)+parseFloat(cst.borderTopWidth)+parseFloat(cst.borderBottomWidth),
+          nr=Math.min(top,rr*avail/nd);
+      if(Math.abs(nr-rr)<0.01)break;
+      rr=nr;
+    }
+    r.style.fontSize=(rr*0.995)+'px';
+    fr.style.flex='';fr.style.height='';
+  }else{
+    var w=Math.min($('stage').clientWidth,520);
+    if(innerWidth<=900){
+      w=Math.min(innerWidth*0.9, 480);
+    }
+    r.style.fontSize=(w/100)+'px';
+    c.style.width=w+'px';
+    c.style.maxWidth='100%';
+    if(innerWidth>=900){var maxH=innerHeight-32,h=c.offsetHeight;if(h>maxH){w=w*maxH/h;r.style.fontSize=w/100+'px';c.style.width=w+'px'}}
+  }
+  pSize();
+}
+
+/* ========== 季節粒子（canvas，約 30fps） ========== */
+var P={cv:$('fx'),list:[],kind:'dust',col:['#c9a56b'],w:0,h:0,dpr:1,last:0};
+P.ctx=P.cv.getContext('2d');
+function rnd(a,b){return a+Math.random()*(b-a)}
+function pTheme(){
+  var cs=getComputedStyle(document.body),g=function(k){return cs.getPropertyValue(k).trim()};
+  P.kind={nd:'confetti',ny:'petal',qx:'heart',mid:'star',xmas:'snow'}[seasonNow]||'dust';
+  P.col=P.kind==='snow'?(darkNow?['#ffffff','#e8f0e8',g('--gold')]:[g('--c2'),g('--gold'),'#a9bcb0']):[g('--gold'),g('--c1'),g('--c2')];
+  P.list=[];pFill();
+}
+function pSize(){
+  var c=$('card'),d=Math.min(devicePixelRatio||1,1.5),w=c.clientWidth,h=c.clientHeight;
+  if(Math.round(w*d)===P.cv.width&&Math.round(h*d)===P.cv.height)return;
+  P.dpr=d;P.w=P.cv.width=Math.round(w*d);P.h=P.cv.height=Math.round(h*d);P.list=[];pFill();
+}
+function pNew(init){
+  var k=P.kind,d=P.dpr,fall=k==='confetti'||k==='petal'||k==='snow',p={
+    x:rnd(0,P.w),y:init?rnd(0,P.h):(fall?-20*d:P.h+20*d),ph:rnd(0,6.28),rot:rnd(0,6.28),vr:rnd(-0.03,0.03),
+    c:P.col[Math.random()*P.col.length|0]};
+  if(k==='dust'){p.r=rnd(1,3)*d;p.vx=rnd(-0.1,0.1)*d;p.vy=-rnd(0.15,0.45)*d;p.a=rnd(0.25,0.6)}
+  else if(k==='confetti'){p.r=rnd(3,6)*d;p.vx=rnd(-0.2,0.2)*d;p.vy=rnd(0.5,1.1)*d;p.a=rnd(0.35,0.65)}
+  else if(k==='petal'){p.r=rnd(4,8)*d;p.vx=rnd(0.15,0.5)*d;p.vy=rnd(0.4,0.9)*d;p.a=rnd(0.3,0.55)}
+  else if(k==='heart'){p.r=rnd(5,10)*d;p.vx=rnd(-0.1,0.1)*d;p.vy=-rnd(0.3,0.6)*d;p.a=rnd(0.25,0.5)}
+  else if(k==='star'){p.r=rnd(1.5,4)*d;p.vx=rnd(-0.04,0.04)*d;p.vy=-rnd(0.02,0.08)*d;p.a=rnd(0.3,0.8)}
+  else{p.r=rnd(1.5,3.8)*d;p.vx=0;p.vy=rnd(0.3,0.8)*d;p.a=rnd(0.4,0.85)}
+  return p;
+}
+function pFill(){var n=Math.min(55,Math.round(P.w*P.h/(P.dpr*P.dpr)/16000));while(P.list.length<n)P.list.push(pNew(true))}
+function pDraw(x,p,t){
+  x.globalAlpha=p.a*(P.kind==='star'||P.kind==='dust'?0.55+0.45*Math.sin(t/700+p.ph):1);
+  x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.rot);var r=p.r;x.beginPath();
+  if(P.kind==='confetti')x.rect(-r,-r/2,r*2,r);
+  else if(P.kind==='petal')x.ellipse(0,0,r,r*0.5,0,0,6.283);
+  else if(P.kind==='heart'){x.rotate(-p.rot);x.moveTo(0,r*0.35);x.bezierCurveTo(-r,-r*0.4,-r*0.5,-r,0,-r*0.45);x.bezierCurveTo(r*0.5,-r,r,-r*0.4,0,r*0.35)}
+  else if(P.kind==='star'){for(var i=0;i<8;i++){var a=i*Math.PI/4,l=i%2?r*0.35:r*1.6;x.lineTo(Math.cos(a)*l,Math.sin(a)*l)}x.closePath()}
+  else x.arc(0,0,r,0,6.283);
+  x.fill();x.restore();
+}
+function pLoop(t){
+  requestAnimationFrame(pLoop);
+  if(t-P.last<33)return;var k=Math.min(3,(t-P.last)/16.7);P.last=t;
+  var x=P.ctx;x.clearRect(0,0,P.w,P.h);
+  if(!S.fx||!P.w)return;
+  for(var i=0;i<P.list.length;i++){
+    var p=P.list[i];p.ph+=0.02*k;p.rot+=p.vr*k;
+    p.x+=(p.vx+(P.kind==='snow'||P.kind==='petal'?Math.sin(p.ph)*0.3*P.dpr:0))*k;p.y+=p.vy*k;
+    if(p.y<-30*P.dpr||p.y>P.h+30*P.dpr||p.x<-30*P.dpr||p.x>P.w+30*P.dpr){P.list[i]=pNew(false);continue}
+    pDraw(x,p,t);
+  }
+  x.globalAlpha=1;
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(pLoop);
+
+/* ========== 展示模式 ========== */
+var wl=null;
+function wake(){try{if(isP()&&navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){wl=null})}).catch(function(){})}catch(e){}}
+function enterP(fs){
+  document.body.classList.add('present');scrollTo(0,0);playIntro();fit();setTimeout(fit,300);wake();
+  toast('展示中・長按右上角 1.5 秒回到設定');
+  if(fs){try{var e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}catch(x){}}
+}
+function exitP(){
+  document.body.classList.remove('present');$('frame').style.transform='';fit();
+  if(wl){try{wl.release()}catch(e){}wl=null}
+  try{if(document.fullscreenElement)document.exitFullscreen()}catch(x){}
+}
+$('bFull').onclick=function(){enterP(true)};
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&isP())exitP()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)wake()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isP())exitP()});
+
+// 隱藏出口：右上角長按 1.5 秒（客人隨手點不會誤觸）
+var hot=$('hot'),hold=0;
+hot.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();hot.classList.add('holding');clearTimeout(hold);hold=setTimeout(function(){hot.classList.remove('holding');exitP()},1500)});
+['pointerup','pointerleave','pointercancel'].forEach(function(t){hot.addEventListener(t,function(){clearTimeout(hold);hot.classList.remove('holding')})});
+hot.oncontextmenu=function(e){e.preventDefault()};
+
+// 客人觸碰畫面：金色漣漪回饋
+document.addEventListener('pointerdown',function(e){
+  if(!isP()||!S.fx||e.target===hot||hot.contains(e.target))return;
+  var r=document.createElement('span');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';
+  document.body.appendChild(r);setTimeout(function(){r.remove()},950);
+});
+document.addEventListener('contextmenu',function(e){if(isP())e.preventDefault()});
+
+// 防烙印：展示中每 2 分鐘把內容微移幾個像素
+setInterval(function(){if(isP())$('frame').style.transform='translate('+Math.round(rnd(-6,6))+'px,'+Math.round(rnd(-6,6))+'px)'},120000);
+
+// 預覽卡片：點時段區直接跳到步驟 2
+$('card').addEventListener('click',function(){if(isP())return;var s=$(S.v===2?'step2':'stepN');s.scrollIntoView({behavior:'smooth',block:'center'});retrig(s,'flash')});
+
+/* ========== 設定事件 ========== */
+fill('sTag',TAG);fill('sWlk',WLK);fill('sFb',FB.map(function(x){return x[0]}));
+try{var q=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('wea-v7')||'null');if(q){S=Object.assign(S,q);norm()}}catch(e){}
+$('v0').onclick=function(){S.v=0;render()};$('v2').onclick=function(){S.v=2;render()};
+$('sSeason').onchange=function(){S.season=this.value;render()};
+function openFrom(test){var v=EV(),m=nowM();SA(v,slots(v).filter(function(k){return!past(v,k,m)&&test(k)}).map(function(k){return k+'|3'}));render()}
+$('sAll').onclick=function(){openFrom(function(){return true})};
+$('sPm').onclick=function(){openFrom(function(k){return hm(k)>=780})};
+$('sNone').onclick=function(){SA(EV(),[]);render()};
+$('sPrev').onclick=function(){
+  var v=EV(),m=nowM(),p=S.prev||{},src=(v===2?p.c:v===1?p.b:p.a)||[];
+  var r=src.filter(function(x){return!past(v,x.slice(0,5),m)});
+  if(!r.length){toast('上次在這個畫面沒有還能用的時段');return}
+  SA(v,r.slice());render();toast('已套用上次的 '+r.length+' 個時段');
+};
+[].forEach.call(document.querySelectorAll('#segTh button'),function(b){b.onclick=function(){S.th=b.dataset.th;render()}});
+$('fxOn').onchange=function(){S.fx=this.checked;render();if(S.fx&&!S.eink)playIntro()};
+$('eink').onchange=function(){S.eink=this.checked;if(S.eink)S.fx=false;render()};
+$('autoP').onchange=function(){S.autoP=this.checked;render()};
+
+$('sTag').onchange=function(){S.ti=+this.value;render()};$('sWlk').onchange=function(){S.wi=+this.value;render()};
+$('wf').onchange=function(){S.wf=this.value;render()};$('wt').onchange=function(){S.wt=this.value;render()};
+$('sHt').onchange=function(){S.ht[EV()]=+this.value;render()};
+$('hc').oninput=function(){S.hc[EV()]=this.value;render()};
+$('sFb').onchange=function(){S.fb=+this.value;render()};
+['tc','wc','sc','dc','fbc','fbs','nd'].forEach(function(k){$(k).oninput=function(){S[k]=this.value;render()}});
+$('live').onchange=$('sim').oninput=render;
+
 $('bTpl').onclick=applyTpl;
-$('on1').onchange=function(){S.on1=this.checked;save();render()};
-$('on2').onchange=function(){S.on2=this.checked;save();render()};
-$('early').onchange=function(){S.early=this.checked;save();render()};
-$('goP').onclick=function(){enterP(true)};
-$('hot').addEventListener('pointerdown',function(){this.classList.add('holding')});
-$('hot').addEventListener('pointerup',function(){this.classList.remove('holding');if(isP())exitP()});
-$('stage').onclick=function(e){if(e.target.closest('.card')&&!isP())enterP(true)};
-
+$('on1').onchange=function(){S.on1=this.checked;render()};$('on2').onchange=function(){S.on2=this.checked;render()};
+$('early').onchange=function(){
+  S.early=this.checked;
+  if(S.early){var m=nowM();[1080,1100].forEach(function(t){var k=f(t);if(!pastN(1,t,m)&&!has(S.x1,k)&&!has(S.o1,k)&&!hit(t))setS(1,k,1)})}
+  else S.o1=S.o1.filter(function(k){var t=hm(k);return t<1080||t>1100});
+  render();
+};
+$('simD').onchange=render;
 (function(){var CF={cfL:'last',cfSw:'sw',cfSwE:'swE',cfD1:'d1',cfD2:'d2',cfP:'pr',cfPh:'ph',cfNm:'nm',cfAd:'ad',cfUrl:'url',cfNote:'note',cfEv:'ev',cfFt:'ft',cfTW:'tgW',cfTA:'tgA',cfTE:'tgE'};
 Object.keys(CF).forEach(function(id){var k=CF[id];$(id).oninput=$(id).onchange=function(){var v=this.value;if(/^(d1|d2|pr)$/.test(k)){v=+v;if(!(v>0))return}else if(/^(last|sw|swE)$/.test(k)&&!v)return;S.cfg[k]=v;render()}})})();
 addEventListener('resize',fit);
@@ -1140,6 +1596,7 @@ function saveBlob(b,name){
   var file=new File([b],name,{type:'image/png'});
   var plain=function(){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast('圖片已下載')};
   var share=function(){if(navigator.canShare&&navigator.canShare({files:[file]}))return navigator.share({files:[file]}).catch(function(e){if(!e||e.name!=='AbortError')plain()});plain()};
+  // 已發佈的頁面要用平台的「下載」功能才存得到；不可用時才退回分享選單／一般下載
   if(window.claude&&window.claude.use){
     window.claude.use('downloads').then(function(d){
       if(!d){share();return}
