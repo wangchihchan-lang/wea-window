@@ -1033,7 +1033,8 @@ table.tp td,table.tp th{border:1px solid var(--border);padding:5px 6px;text-alig
   </details>
 
   <div class="sync" id="syncSt" style="margin:10px 0 0">同步：等待 Google 試算表…</div>
-  <div style="margin:8px 0"><a href="https://docs.google.com/spreadsheets/d/1nheQIQElcwYAf6EG-pxT__13DYUWz-ODzTK-qFbvS9g/edit" target="_blank" style="color:var(--gold);font-size:13px">開啟 Google 試算表（手機控制用）</a></div>
+  <div style="margin:8px 0"><a href="https://docs.google.com/spreadsheets/d/1nheQIQElcwYAf6EG-pxT__13DYUWz-ODzTK-qFbvS9g/edit" target="_blank" style="color:var(--gold);font-size:13px">開啟 Google 試算表</a></div>
+  <button class="bigb" onclick="pushToSheet()" style="margin-top:6px">推送到展示（Bigme 更新）</button>
   <div class="go">
     <button class="gobtn" id="bFull">▶ 開始櫥窗展示</button>
     <small>展示中長按畫面右上角 1.5 秒即可回到設定</small>
@@ -1094,7 +1095,12 @@ function past(v,k,m){var t=hm(k);if(m>CL(v))return true;if(v===1)return cd(AR(1)
 function GR(v){return v===0?5:10}
 function fill(id,arr){var s=$(id);arr.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.textContent=t;s.appendChild(o)})}
 function chips(id,arr,on,fn){var b=$(id);b.innerHTML='';arr.forEach(function(x,i){var c=document.createElement('button');c.className='c'+(on(i)?' on':'');c.textContent=x[0]||x;c.onclick=function(){fn(i)};b.appendChild(c)})}
-var SHEET_ID='1nheQIQElcwYAf6EG-pxT__13DYUWz-ODzTK-qFbvS9g';
+var SCRIPT_URL=''; // 部署 Apps Script 後貼上網址
+function pushToSheet(){
+  if(!SCRIPT_URL){toast('請先設定 Apps Script 網址');return}
+  var s=shared();
+  fetch(SCRIPT_URL,{method:'POST',body:s}).then(function(){toast('已推送到展示');syncMsg('☁ 已推送')}).catch(function(){toast('推送失敗')});
+}
 var SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=設定';
 var lastSheet='';
 function pollSheet(){
