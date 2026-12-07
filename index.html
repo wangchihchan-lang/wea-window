@@ -1032,7 +1032,8 @@ table.tp td,table.tp th{border:1px solid var(--border);padding:5px 6px;text-alig
     </div>
   </details>
 
-  <div class="sync" id="syncSt" style="margin:10px 0 0">同步：連線中…</div>
+  <div class="sync" id="syncSt" style="margin:10px 0 0">同步：等待 Google 試算表…</div>
+  <div style="margin:8px 0"><a href="https://docs.google.com/spreadsheets/d/1nheQIQElcwYAf6EG-pxT__13DYUWz-ODzTK-qFbvS9g/edit" target="_blank" style="color:var(--gold);font-size:13px">開啟 Google 試算表（手機控制用）</a></div>
   <div class="go">
     <button class="gobtn" id="bFull">▶ 開始櫥窗展示</button>
     <small>展示中長按畫面右上角 1.5 秒即可回到設定</small>
@@ -1093,7 +1094,24 @@ function past(v,k,m){var t=hm(k);if(m>CL(v))return true;if(v===1)return cd(AR(1)
 function GR(v){return v===0?5:10}
 function fill(id,arr){var s=$(id);arr.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.textContent=t;s.appendChild(o)})}
 function chips(id,arr,on,fn){var b=$(id);b.innerHTML='';arr.forEach(function(x,i){var c=document.createElement('button');c.className='c'+(on(i)?' on':'');c.textContent=x[0]||x;c.onclick=function(){fn(i)};b.appendChild(c)})}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
+var SHEET_ID='1nheQIQElcwYAf6EG-pxT__13DYUWz-ODzTK-qFbvS9g';
+var SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=設定';
+var lastSheet='';
+function pollSheet(){
+  fetch(SHEET_URL).then(function(r){return r.text()}).then(function(txt){
+    var lines=txt.split('\n');
+    var json=lines.length>1?lines[1].replace(/^"|"$/g,'').replace(/""/g,'"'):'';
+    if(!json||json===lastSheet||json==='{}')return;
+    try{
+      var q=JSON.parse(json);
+      var keep=S.autoP;
+      S=Object.assign(JSON.parse(JSON.stringify(D)),q);S.autoP=keep;
+      norm();lastSheet=json;syncMsg('☁ 已從 Google 試算表同步');render();
+    }catch(e){syncMsg('⚠ 試算表內容無法解析')}
+  }).catch(function(){syncMsg('⚠ 無法讀取試算表（請確認已分享為「知道連結的使用者可檢視」）')});
+}
+setInterval(pollSheet,25000);
+setTimeout(pollSheet,3000);
 
 /* ========== 多裝置同步（Claude artifact db）：遠端裝置改設定，櫥窗那台即時更新 ========== */
 var DOC=null,CID=Math.random().toString(36).slice(2),wTm=0,lastSync='',busy=false,again=false,synced=false;
