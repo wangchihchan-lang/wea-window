@@ -216,8 +216,33 @@ body.theme-xmas.dark {
   --c2: #6ab88a;
 }
 
-:root { --sheen: rgba(255, 255, 255, 0.55); --warn: #c46a12; }
-body.dark { --sheen: rgba(255, 255, 255, 0.10); --warn: #f0a34a; }
+/* ========== 電子紙模式（Bigme 彩色） ========== */
+body.eink {
+  --bg: #f7f4ef;
+  --card: #ffffff;
+  --ink: #1a120c;
+  --sub: #5a4a3a;
+  --gold: #b8860b;
+  --gold-soft: rgba(184, 134, 11, 0.15);
+  --box: #faf8f5;
+  --bar: #1a120c;
+  --bartxt: #f7f4ef;
+  --pbg: #f0ebe4;
+  --border: #c8b8a0;
+  --shadow: none;
+  --c1: #8b6914;
+  --c2: #2c5f4a;
+}
+body.eink .card {
+  box-shadow: none;
+  border-top-width: 0.8rem;
+  border-bottom-width: 0.8rem;
+}
+body.eink .fx { display: none !important; }
+body.eink .slot::after,
+body.eink .walk::after,
+body.eink .gobtn::after { display: none !important; }
+body.eink * { animation: none !important; transition: none !important; }
 
 * { box-sizing: border-box; }
 html, body {
@@ -903,6 +928,7 @@ table.tp td,table.tp th{border:1px solid var(--border);padding:5px 6px;text-alig
     </label>
     <div class="season-info" id="seasonInfo">目前：自動偵測中…</div>
     <label class="sw"><input type="checkbox" id="fxOn"> 動態效果（飄落粒子、光澤、入場動畫）</label>
+    <label class="sw"><input type="checkbox" id="eink"> 電子紙模式（Bigme 彩色優化，關閉動畫、高對比）</label>
     <label class="sw"><input type="checkbox" id="autoP"> 打開頁面時直接進入展示</label>
   </section>
 
@@ -1002,7 +1028,7 @@ var HT0=['今日免預約・男士單剪','今日加開設計剪裁','今日席�
 var HT2=['新春特別檔期','新春限定預約','新春席位開放','自訂'];
 function mt(n){var e=EV(),H=e===1?HT1:e===2?HT2:HT0,i=S.ht[e]||0,t=i===H.length-1?(S.hc[e]||H[0]):H[i];return t.replace(/\bN\b/g,n)}
 var WLK=['路過貴賓請洽櫃檯\n依到場順序入座','路過貴賓歡迎洽詢\n依到場順序入座','自訂'];
-var D={v:0,si:0,vi:0,sub:[0,1,2],ti:0,wi:0,th:'auto',wf:'18:00',wt:'06:00',day:'',a:[],b:[],c:[],prev:null,ht:[0,0,0],hc:['','',''],nd:'',season:'auto',sc:'',dc:'',tc:'',wc:'',fb:0,fbc:'',fbs:'',fx:true,autoP:false,asw:true,on1:true,on2:true,early:false,o1:[],o2:[],x1:[],x2:[],d1:0,d2:0,cfg:{s1:20,s2:30,d1:20,d2:60,last:'17:30',sw:'18:30',swE:'18:00',pr:700,ph:'02-26318709',nm:'WEa 髮粧',ad:'',url:'https://www.instagram.com/wea.phs/',note:"營業時間｜11:00–20:30\n18:30 前｜專業剪髮（建議預約）\n18:30 後｜基礎剪髮（依現場安排，請先來電）\n男士基礎剪髮｜$700\n男士專業剪髮｜$900\n女士專業剪髮｜$900\n女士基礎護理加購｜+$600\n基礎剪髮請先自行清潔頭髮\n洗髮護理｜$800（含洗髮及基礎髮質保養）\n頭皮／髮質基礎養護｜$1,200（含洗髮）\n養護不含剪髮及造型吹整\n染燙、進階養護｜請先來電諮詢",noteV:4,ev:'以下時段僅提供基礎剪髮服務,以維持現有髮型為主。',ft:'實際服務時間以現場安排為準・當日服務請先來電',tgW:'預約',tgA:'預約',tgE:'現場詢問'}};
+var D={v:0,si:0,vi:0,sub:[0,1,2],ti:0,wi:0,th:'auto',wf:'18:00',wt:'06:00',day:'',a:[],b:[],c:[],prev:null,ht:[0,0,0],hc:['','',''],nd:'',season:'auto',sc:'',dc:'',tc:'',wc:'',fb:0,fbc:'',fbs:'',fx:true,autoP:false,asw:true,on1:true,on2:true,early:false,o1:[],o2:[],x1:[],x2:[],d1:0,d2:0,eink:false,cfg:{s1:20,s2:30,d1:20,d2:60,last:'17:30',sw:'18:30',swE:'18:00',pr:700,ph:'02-26318709',nm:'WEa 髮粧',ad:'',url:'https://www.instagram.com/wea.phs/',note:"營業時間｜11:00–20:30\n18:30 前｜專業剪髮（建議預約）\n18:30 後｜基礎剪髮（依現場安排，請先來電）\n男士基礎剪髮｜$700\n男士專業剪髮｜$900\n女士專業剪髮｜$900\n女士基礎護理加購｜+$600\n基礎剪髮請先自行清潔頭髮\n洗髮護理｜$800（含洗髮及基礎髮質保養）\n頭皮／髮質基礎養護｜$1,200（含洗髮）\n養護不含剪髮及造型吹整\n染燙、進階養護｜請先來電諮詢",noteV:4,ev:'以下時段僅提供基礎剪髮服務,以維持現有髮型為主。',ft:'實際服務時間以現場安排為準・當日服務請先來電',tgW:'預約',tgA:'預約',tgE:'現場詢問'}};
 var S=JSON.parse(JSON.stringify(D)),KEY='wea-v8';
 var boxHTML='',introKey='',seasonNow='',darkNow=false;
 
@@ -1247,7 +1273,8 @@ function rn(){
   var m=nowM(),v=EV(),L=slots(v).filter(function(k){return cd(AR(v),k)>0&&!past(v,k,m)}),n=L.length,closed=m>CL(v);
   var w,x=S.th;if(x==='auto'){var a=hm(S.wf),b=hm(S.wt);w=a<=b?(m>=a&&m<b):(m>=a||m<b)}else w=x==='white';
   document.body.classList.toggle('dark',!w);
-  document.body.classList.toggle('fxon',!!S.fx);
+  document.body.classList.toggle('fxon',!!S.fx && !S.eink);
+  document.body.classList.toggle('eink',!!S.eink);
 
   // ===== 季節主題 =====
   document.body.classList.remove('theme-nd','theme-ny','theme-qx','theme-mid','theme-xmas');
@@ -1338,7 +1365,7 @@ function rn(){
   $('sFb').value=Math.min(S.fb,FB.length-1);$('fbc').value=S.fbc;$('fbs').value=S.fbs;
   $('fbc').classList.toggle('hide',S.fb<FB.length-1);$('fbs').classList.toggle('hide',S.fb<FB.length-1);
   $('sc').value=S.sc;$('dc').value=S.dc;$('wf').value=S.wf;$('wt').value=S.wt;
-  $('sSeason').value=S.season||'auto';$('fxOn').checked=!!S.fx;$('autoP').checked=!!S.autoP;
+  $('sSeason').value=S.season||'auto';$('fxOn').checked=!!S.fx;$('eink').checked=!!S.eink;$('autoP').checked=!!S.autoP;
   $('simt').textContent='預覽時間 '+f(+$('sim').value);$('sim').disabled=$('live').checked;
   fit();save();
 }
@@ -1474,7 +1501,8 @@ $('sPrev').onclick=function(){
   SA(v,r.slice());render();toast('已套用上次的 '+r.length+' 個時段');
 };
 [].forEach.call(document.querySelectorAll('#segTh button'),function(b){b.onclick=function(){S.th=b.dataset.th;render()}});
-$('fxOn').onchange=function(){S.fx=this.checked;render();if(S.fx)playIntro()};
+$('fxOn').onchange=function(){S.fx=this.checked;render();if(S.fx&&!S.eink)playIntro()};
+$('eink').onchange=function(){S.eink=this.checked;if(S.eink)S.fx=false;render()};
 $('autoP').onchange=function(){S.autoP=this.checked;render()};
 
 $('sTag').onchange=function(){S.ti=+this.value;render()};$('sWlk').onchange=function(){S.wi=+this.value;render()};
