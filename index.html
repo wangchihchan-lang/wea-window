@@ -1005,8 +1005,8 @@ table.tp td,table.tp th{border:1px solid var(--border);padding:5px 6px;text-alig
     </div>
   </details>
 
-  <div class="sync" id="syncSt" style="margin:10px 0 0">同步：等待 Google 試算表…</div>
-  <div style="margin:8px 0"><a href="https://docs.google.com/spreadsheets/d/1nheQIQElcwYAf6EG-pxT__13DYUWz-ODzTK-qFbvS9g/edit" target="_blank" style="color:var(--gold);font-size:13px">開啟 Google 試算表（遠端控制）</a></div>
+  <div class="sync" id="syncSt" style="margin:10px 0 0">遠端同步：等待中…</div>
+  <button class="bigb" id="bPush" style="margin-top:8px">推送到展示（Bigme 更新）</button>
   <div class="go">
     <button class="gobtn" id="bFull">▶ 開始櫥窗展示</button>
     <small>展示中長按畫面右上角 1.5 秒即可回到設定</small>
@@ -1087,8 +1087,16 @@ function pollSheet(){
     }catch(e){syncMsg('⚠ 試算表內容無法解析')}
   }).catch(function(){syncMsg('⚠ 無法讀取試算表')});
 }
-setInterval(pollSheet,20000);
-setTimeout(pollSheet,2500);
+setInterval(pollSheet,8000);
+setTimeout(pollSheet,2000);
+
+var SCRIPT_URL=''; // 部署後貼上
+function pushToSheet(){
+  if(!SCRIPT_URL){toast('請先完成一次 Apps Script 部署');return}
+  var s=shared();
+  fetch(SCRIPT_URL,{method:'POST',body:s,mode:'no-cors'}).then(function(){toast('已推送');syncMsg('☁ 已推送到展示')}).catch(function(){toast('推送失敗')});
+}
+$('bPush').onclick=pushToSheet;
 
 /* ========== 多裝置同步（Claude artifact db）：遠端裝置改設定，櫥窗那台即時更新 ========== */
 var DOC=null,CID=Math.random().toString(36).slice(2),wTm=0,lastSync='',busy=false,again=false,synced=false;
