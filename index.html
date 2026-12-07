@@ -1090,7 +1090,7 @@ function pollSheet(){
 setInterval(pollSheet,8000);
 setTimeout(pollSheet,2000);
 
-var SCRIPT_URL=''; // 部署後貼上
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycby0glrk0LlE_rgNfxJ3qx9Js_KmJm6W8s2Pfc3Y97ccIWT5KR33dIHlq8UL23xF5cbV/exec';
 function pushToSheet(){
   if(!SCRIPT_URL){toast('請先完成一次 Apps Script 部署');return}
   var s=shared();
