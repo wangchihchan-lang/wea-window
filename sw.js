@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wea-window-v1';
+const CACHE_NAME = 'wea-window-v2';
 const ASSETS = [
   './',
   './index.html',
